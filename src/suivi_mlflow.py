@@ -85,7 +85,8 @@ def main():
         client.set_tag(details["run"], "decision_validation", "retenu" if nom == elu else "non_retenu")
     client.set_registered_model_alias(NOM, "champion", versions[elu]["version_registre"])
     version_active = client.get_model_version_by_alias(NOM, "champion")
-    assert version_active.version == versions[elu]["version_registre"]
+    if str(version_active.version) != versions[elu]["version_registre"]:
+        raise RuntimeError("L’alias champion pointe sur une version inattendue.")
     print(json.dumps({"experience": exp_id, "modeles": versions, "champion": elu,
                       "uri": f"models:/{NOM}@champion"}, indent=2))
 
