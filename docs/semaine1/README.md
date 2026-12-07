@@ -7,7 +7,7 @@ Le modèle du professeur demande quatre livrables sur quatre à six pages avec m
 | Livrable | Responsable proposé | Relecteur proposé | État |
 | --- | --- | --- | --- |
 | [1. Descriptif](1-descriptif.md) | KABBAJ Othmane | NAHHAL Abderahmane | Préparé avec assistance IA, à valider |
-| 2. Dataset et échantillon | NAHHAL Abderahmane | BARRA Mohammed | À réaliser |
+| [2. Dataset et échantillon](2-dataset.md) | NAHHAL Abderahmane (proposé) | BARRA Mohammed | Échantillon disponible, fiche préparée sous la responsabilité d'Othmane, à relire |
 | 3. Architecture et maquettes | BARRA Mohammed | KABBAJ Othmane | À réaliser |
 | 4. Pipeline des tâches | KABBAJ Othmane consolide | BARRA Mohammed | Chaque membre ajoutera ses tâches |
 
