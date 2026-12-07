@@ -1,11 +1,12 @@
 """API de classification binaire des photos de pièces Casting."""
 
 import hashlib
+import csv
 import hmac
 import json
 import os
 from contextlib import asynccontextmanager
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -13,6 +14,8 @@ import torch
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
+from fastapi.responses import Response
+from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel, Field, StrictBool
 
@@ -158,6 +161,23 @@ def confirmer_lot(request: Request, identifiant: str, decision: Confirmation):
     return lire_rapport(request, identifiant, confirmer=True)
 
 
+@routes.get("/lots/{identifiant}/export.csv", dependencies=[Depends(role)], response_class=Response)
+def exporter_lot(request: Request, identifiant: str):
+    lot = lire_rapport(request, identifiant)
+    contenu = StringIO(newline="")
+    writer = csv.writer(contenu, delimiter=";")
+    writer.writerow(("lot", "etat", "confirme_le", "version", "seuil", "numero", "nom", "verdict", "score_defaut", "erreur"))
+    for ligne in lot["photos"]:
+        nom = ligne["nom"]
+        if nom.lstrip().startswith(("=", "+", "-", "@")) or nom.startswith(("\t", "\r", "\n")):
+            nom = "'" + nom
+        writer.writerow((lot["id"], lot["etat"], lot["confirme_le"], lot["version"], lot["seuil"],
+                         ligne["numero"], nom, ligne.get("verdict"), ligne.get("score_defaut"), ligne.get("erreur")))
+    return Response(contenu.getvalue().encode("utf-8-sig"), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="lot-{lot["id"]}.csv"',
+                             "Cache-Control": "no-store"})
+
+
 def creer_app() -> FastAPI:
     application = FastAPI(title="Contrôle qualité visuel", version="1.0", lifespan=demarrer)
     application.add_middleware(
@@ -166,6 +186,7 @@ def creer_app() -> FastAPI:
         allow_methods=["GET", "POST"], allow_headers=["X-API-Key", "Content-Type"],
     )
     application.include_router(routes)
+    application.mount("/web", StaticFiles(directory=RACINE / "ui/web", html=True), name="web")
     return application
 
 

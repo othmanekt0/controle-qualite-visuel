@@ -19,6 +19,7 @@ Après réentraînement sur 904 photos et sélection sur la validation, MobileNe
 | [Test final du champion V2](docs/etape8-test-final.md) | Résultats sur 193 photos, deux erreurs de classification et procédure de vérification |
 | [Envoyer une photo à FastAPI](docs/etape8-api.md) | Lancer le serveur, essayer Swagger et interpréter le score de défaut de V2 |
 | [Analyser un lot et confirmer le rapport](docs/etape9-agent.md) | Plusieurs photos, synthèse locale et confirmation du contrôleur |
+| [Interfaces web et Streamlit](docs/etape10-interfaces.md) | Importer les photos, consulter les scores, confirmer le rapport et télécharger le CSV |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
