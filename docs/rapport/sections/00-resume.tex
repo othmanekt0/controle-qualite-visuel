@@ -1,0 +1,4 @@
+\section*{Résumé}
+Une photo de roue de pompe peut conduire à deux erreurs de contrôle : laisser passer une pièce défectueuse ou écarter une pièce conforme. Nous avons construit un service qui classe les photos, signale les fichiers illisibles et soumet un rapport de lot à confirmation humaine. Un extracteur MobileNetV3 figé et une tête logistique ont été entraînés sur 904 photos puis livrés sur CPU avec FastAPI, SQLite et deux interfaces. Sur 193 photos réservées au test final, le modèle détecte 115 des 116 défauts et produit une fausse alerte. L’essai porte sur une famille de pièces et un protocole d’acquisition donné. Les résultats justifient un essai supervisé sur de nouveaux lots.
+\par\medskip\noindent\textbf{Mots-clés :} contrôle visuel, classification, MobileNetV3, MLOps, validation humaine.
+\clearpage

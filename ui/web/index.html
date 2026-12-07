@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection de lot · Contrôle qualité visuel</title>
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><span class="brand"><i aria-hidden="true"></i> Contrôle qualité visuel</span><a href="/docs">Documentation API ↗</a></div></header>
+  <main>
+    <h1>Inspection de lot</h1>
+    <div class="layout">
+      <aside class="card"><h2>Accès au contrôle</h2>
+        <label for="key">Clé API</label><input id="key" type="password" autocomplete="off" placeholder="Clé du lecteur ou du contrôleur">
+        <hr><form id="lookup"><label for="lot-id">Reprendre un rapport</label><input id="lot-id" placeholder="Identifiant du lot" required><button class="secondary">Ouvrir le rapport</button></form>
+      </aside>
+      <section class="card"><h2>Nouveau lot</h2><form id="upload">
+        <label class="zone" for="photos"><strong>Sélectionner les photos</strong><span>JPEG ou PNG · 20 fichiers maximum · 40 Mio par lot</span><input type="file" id="photos" accept="image/jpeg,image/png" multiple required></label>
+        <button>Analyser le lot</button>
+      </form></section>
+    </div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="card" id="result" hidden>
+      <div class="heading"><h2>Résultats du lot</h2><span id="state"></span></div><p id="ref"></p>
+      <div id="metrics"></div><div id="chart" aria-hidden="true"></div>
+      <div class="scroll"><table><thead><tr><th>Nº</th><th>Fichier</th><th>Verdict</th><th>Score de défaut</th><th>Erreur</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <h2>Rapport de contrôle</h2><p id="summary"></p><p id="question"></p>
+      <div class="actions"><button id="confirm">Confirmer le rapport</button><button id="export" class="secondary">Exporter le CSV</button></div>
+    </section>
+  </main>
+</body></html>

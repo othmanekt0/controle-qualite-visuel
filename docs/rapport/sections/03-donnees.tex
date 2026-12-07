@@ -1,0 +1,26 @@
+\section{Données}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Source, licence et unité d’observation}
+Le corpus Casting de Ravirajsinh Dabhi fournit des vues frontales de roues de pompe \citep{casting}. Nous avons retenu les 1\,300 JPEG originaux du dossier à 512 pixels de côté. Un enregistrement est une photographie et son étiquette fournie, conforme ou défectueuse. L’étiquette porte sur l’ensemble de la pièce. Le jeu compte 519 vues conformes et 781 vues défectueuses. Il ne fournit ni annotation de localisation, ni identifiant physique garanti de la pièce.
+
+Dix JPEG originaux sont publiés comme échantillon pédagogique, avec attribution à l’auteur et mention de PILOT TECHNOCAST. La licence affichée est CC BY-NC-ND 4.0. L’archive complète est référencée par DVC. Les images sources montrent des pièces industrielles ; dans les entrées apportées par un utilisateur, le nom du fichier peut néanmoins contenir des informations personnelles.
+\subsection{Séparation avant l’apprentissage}
+Les vues proches sont regroupées avant tirage. Une vignette en niveaux de gris de $32\times32$ est comparée à ses rotations de 90 degrés et réflexions. Deux vues sont reliées lorsque leurs moyennes diffèrent d’au plus 12 niveaux sur 255 et que leur distance quadratique moyenne centrée, exprimée par sa racine, vaut au plus 4. Les groupes sont les composantes connexes de ces paires. Quatorze groupes contiennent plusieurs vues, soit 29 photos. Aucun de ces groupes n’est partagé entre deux partitions.
+\begin{table}[H]\centering\caption{Effectifs du manifeste figé, graine 22}
+\begin{tabular}{lrrr}\toprule Usage & Conformes & Défectueuses & Total\\\midrule
+Apprentissage initial &283&427&710\\ Enrichissement &77&117&194\\
+Validation &77&116&193\\ Test final &77&116&193\\ Démonstration &5&5&10\\\midrule
+Total &519&781&1\,300\\\bottomrule\end{tabular}\end{table}
+L’enrichissement ajoute des exemples réservés dès le départ. Il simule une arrivée de données, sans prouver une généralisation dans le temps. Le manifeste conserve le chemin, l’étiquette, le groupe, la partition et le SHA-256. Un changement d’angle marqué peut échapper au regroupement.
+\clearpage
+\subsection{Deux représentations pour la même tâche}
+La référence réduit chaque image à $128\times128$ niveaux de gris. Une grille de 64 cellules décrit la moyenne, la dispersion de l’intensité et le niveau moyen des contours. Les 192 valeurs alimentent une régression logistique. Cette référence répond à une question simple : quel résultat obtient-on sans apprendre une représentation visuelle complexe ?
+
+Le candidat réutilise MobileNetV3 Small préentraîné sur ImageNet \citep{mobilenet}. Le prétraitement convertit en RGB, redimensionne le petit côté à 256 pixels, recadre le centre à $224\times224$ et normalise les canaux. La sortie de l’extracteur comporte 576 valeurs. La tête logistique et la standardisation sont ajustées sur les seules photographies d’apprentissage. Les poids de l’extracteur restent figés, ce qui rend le calcul CPU praticable et réduit le nombre de paramètres à ajuster sur ce petit jeu.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.36\linewidth]{figures/conforme.jpeg}\hspace{1cm}
+\includegraphics[width=.36\linewidth]{figures/defectueuse.jpeg}
+\caption{Deux originaux de démonstration : étiquette conforme à gauche, défectueuse à droite. Source Casting, Ravirajsinh Dabhi, CC BY-NC-ND 4.0.}\end{figure}
+Ces deux photos servent au parcours utilisateur. Elles sont en dehors des 193 photos de validation et des 193 photos de test final. Un recadrage centré peut éliminer un indice périphérique ; la conséquence doit être examinée avec des annotations et un lot indépendant avant de modifier le prétraitement.
+\clearpage

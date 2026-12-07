@@ -2,6 +2,7 @@
 *.md text eol=lf
 *.py text eol=lf
 *.json text eol=lf
+*.csv text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
 *.png binary
@@ -10,3 +11,6 @@
 *.joblib binary
 *.pt binary
 *.onnx binary
+requirements*.txt text eol=lf
+*.dvc text eol=lf
+dvc.lock text eol=lf

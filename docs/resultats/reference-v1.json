@@ -1,0 +1,17 @@
+{
+  "version": "reference-v1",
+  "graine": 22,
+  "sha256_archive": "a11236976a65d77edd41fa3f8a2803a583157bd7401efc5e7ef5532cf3a00437",
+  "sha256_manifeste": "468f7b7eca8a4624e56cc16fd779a4bc8338995265f1835135bb5655da8af8b0",
+  "seuil": 0.5,
+  "apprentissage": 710,
+  "validation": 193,
+  "conformes_reconnues": 65,
+  "fausses_alertes": 12,
+  "defauts_manques": 10,
+  "defauts_detectes": 106,
+  "rappel_defauts": 0.9137931034482759,
+  "precision_alertes": 0.8983050847457628,
+  "f1_macro": 0.8806230319388214,
+  "exactitude": 0.8860103626943006
+}

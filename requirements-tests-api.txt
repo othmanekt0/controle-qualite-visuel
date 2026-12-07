@@ -1,0 +1,3 @@
+-r requirements-api.txt
+httpx2==2.18.1
+coverage==7.18.0

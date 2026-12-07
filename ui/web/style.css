@@ -1,0 +1,23 @@
+:root { color-scheme: light; --ink:#192d31; --accent:#14695b; --line:#d4ddd9; }
+* { box-sizing:border-box }
+body { margin:0; background:#f4f6f3; color:var(--ink); font:16px/1.5 "Inter","Segoe UI",sans-serif }
+header {background:#183b38;color:#fff}
+.bar,main {max-width:1120px;margin:auto;padding:0 32px}
+.bar,.heading,.actions {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar {min-height:66px}.bar a {color:#e2f4ed;font-size:.87rem}.brand {font-weight:650;display:flex;align-items:center;gap:12px}
+.brand i {width:20px;height:20px;border:5px solid #8ee1b7;border-radius:50%}
+main {padding-bottom:64px}h1 {font-size:clamp(2rem,5vw,3.7rem);letter-spacing:-.055em;line-height:1.1;margin:48px 0 28px}
+h2 {font-size:1.3rem;letter-spacing:-.03em;margin:0 0 18px}
+.layout {display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:18px}
+.card {background:white;border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}
+label {display:block;font-weight:600;font-size:.94rem}input {display:block;width:100%;font:inherit;margin-top:6px;padding:9px 12px;border:1px solid #98aba4;border-radius:6px}
+hr {border:0;border-top:1px solid var(--line);margin:22px 0}.zone {border:1px dashed #79988b;border-radius:8px;background:#f0f6f0;padding:24px;cursor:pointer}
+.zone strong,.zone span {display:block}.zone span,#ref {color:#50665d;font-size:.88rem}.zone input {border:0;padding:6px 0}
+button {cursor:pointer;background:var(--accent);border:1px solid var(--accent);color:white;padding:10px 16px;border-radius:6px;font:600 .94rem "Segoe UI",sans-serif;margin-top:14px}
+button.secondary {color:var(--ink);background:white;border-color:#9cafaa}button:disabled {opacity:.55;cursor:wait}
+:focus-visible {outline:3px solid #ca8420;outline-offset:3px}#notice {min-height:1.5em}#notice.error {color:#983c23}.heading h2 {margin:0}
+#state {padding:3px 10px;background:#e6f1e8;border-radius:6px}#ref {overflow-wrap:anywhere}
+#metrics {display:flex;flex-wrap:wrap;gap:22px;font-weight:600}#chart {height:10px;display:flex;border-radius:4px;overflow:hidden;margin:12px 0 20px}
+.scroll {overflow:auto;margin-bottom:24px}table {border-collapse:collapse;width:100%;text-align:left}th,td {padding:10px;border-bottom:1px solid var(--line)}th {background:#f3f6f3;font-size:.85rem}
+.actions {justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:720px){.bar,main{padding-left:16px;padding-right:16px}.layout{grid-template-columns:1fr}.card{padding:18px}}

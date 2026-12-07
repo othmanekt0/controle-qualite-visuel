@@ -1,0 +1,37 @@
+{
+  "initial": 710,
+  "ajout": 194,
+  "total_v2": 904,
+  "validation": 193,
+  "seuil": 0.5,
+  "graine": 22,
+  "C": 1.0,
+  "sha256_manifeste": "468f7b7eca8a4624e56cc16fd779a4bc8338995265f1835135bb5655da8af8b0",
+  "candidat-v1": {
+    "conformes_reconnues": 74,
+    "fausses_alertes": 3,
+    "defauts_manques": 1,
+    "defauts_detectes": 115,
+    "rappel_defauts": 0.9913793103448276,
+    "precision_alertes": 0.9745762711864406,
+    "f1_macro": 0.9782950967161493,
+    "exactitude": 0.9792746113989638
+  },
+  "candidat-v2": {
+    "conformes_reconnues": 74,
+    "fausses_alertes": 3,
+    "defauts_manques": 0,
+    "defauts_detectes": 116,
+    "rappel_defauts": 1.0,
+    "precision_alertes": 0.9747899159663865,
+    "f1_macro": 0.9836832464421587,
+    "exactitude": 0.9844559585492227
+  },
+  "corrigees": 1,
+  "introduites": 0,
+  "champion": "candidat-v2",
+  "empreintes": {
+    "candidat-v1": "5a29000dc325d797be7f0c17d229661aa96a477a318bb174e35dc39d302ebb6f",
+    "candidat-v2": "f918b9b9b17a782ac3c6178fcd7712a6af30bac595325192cf45b2343fcdfd10"
+  }
+}

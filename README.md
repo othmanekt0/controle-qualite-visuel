@@ -6,12 +6,23 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Casting ont été décodées et inventoriées.
+Après réentraînement sur 904 photos et sélection sur la validation, MobileNetV3 V2 a été évalué sur 193 photos réservées au test final. Il détecte 115 des 116 pièces défectueuses et signale à tort une pièce conforme. Les scores individuels et la matrice de confusion sont publiés ci-dessous.
 
 | Document | Contenu |
 | --- | --- |
 | [Descriptif](docs/semaine1/1-descriptif.md) | Besoin, fonctionnalités, cibles et limites |
 | [Inspection des images](docs/inventaire-images.md) | Acquisition, environnement, licence et résultats reproductibles |
+| [Préparation et modèle de référence](docs/etape4-reference.md) | Tester une photo, reproduire l’entraînement et interpréter la validation |
+| [Candidat MobileNetV3 et comparaison](docs/etape5-candidat.md) | Essayer le candidat et comparer les deux modèles sur les mêmes photos |
+| [Reproduction avec DVC](docs/etape6-dvc.md) | Récupérer les entrées versionnées, recalculer le pipeline et vérifier les empreintes |
+| [Réentraînement et registre MLflow](docs/etape7-mlflow.md) | Comparer V1 et V2, reproduire la décision et consulter le champion |
+| [Test final du champion V2](docs/etape8-test-final.md) | Résultats sur 193 photos, deux erreurs de classification et procédure de vérification |
+| [Envoyer une photo à FastAPI](docs/etape8-api.md) | Lancer le serveur, essayer Swagger et interpréter le score de défaut de V2 |
+| [Analyser un lot et confirmer le rapport](docs/etape9-agent.md) | Plusieurs photos, synthèse locale et confirmation du contrôleur |
+| [Interfaces web et Streamlit](docs/etape10-interfaces.md) | Importer les photos, consulter les scores, confirmer le rapport et télécharger le CSV |
+| [Livraison 1.0.0](docs/etape11-livraison.md) | Installer la roue ou l’archive source, lancer Docker et vérifier le paquet hors dépôt |
+| [Rapport final](docs/rapport/rapport-final.pdf) | Projet 22, évaluation de V2, limites, contributions et déclaration IA |
+| [Soutenance du trinôme](docs/soutenance/README.md) | Support à projeter, démonstration, temps de parole et questions du jury |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |

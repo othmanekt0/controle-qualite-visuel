@@ -1,0 +1,32 @@
+\section{Évaluation}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Comparer sur validation avant d’ouvrir le test}
+Les trois modèles sont comparés sur les mêmes 193 vues de validation, dont 116 défectueuses. La référence et V1 ont vu les mêmes 710 images d’apprentissage. V2 conserve l’extracteur et réajuste la standardisation et la tête logistique après ajout de 194 exemples. Les versions utilisent la graine 22, le solveur \texttt{liblinear}, $C=1$ et le seuil 0,50. Le jeu de test est exclu du choix.
+
+\begin{table}[H]\centering\caption{Validation appariée à seuil fixe}
+\begin{tabular}{lrrrr}\toprule Modèle & Rappel & Précision & Défauts manqués & F1 macro\\\midrule
+Référence & 91,38\,\% & 89,83\,\% & 10 & 0,8806\\
+MobileNet V1 & 99,14\,\% & 97,46\,\% & 1 & 0,9783\\
+MobileNet V2 & 100,00\,\% & 97,48\,\% & 0 & 0,9837\\\bottomrule\end{tabular}\end{table}
+
+Les seuils de qualification sont fixés à 90\,\% de rappel et 85\,\% de précision des alertes. La promotion exige aussi de manquer au plus autant de défauts que le modèle actif et d’améliorer strictement le F1 macro. V1 réduit les fausses alertes de 12 à 3 face à la référence. V2 conserve ces trois alertes et corrige un défaut supplémentaire : pour \texttt{cast\_def\_0\_6855.jpeg}, le score passe de 0,1353 à 0,8704. Une seule décision change. Ce faible écart justifie la vérification sur un échantillon distinct.
+
+\subsection{Résultat sur les 193 photos tenues à part}
+Le script résout l’alias du registre, vérifie l’empreinte des poids, de l’archive, du manifeste et de chaque JPEG, puis prédit sur CPU. La matrice ci-dessous peut être reconstruite ligne par ligne avec \texttt{predictions-test-final-v2.csv}. Les agrégats obtenus sur validation et test se rapportent à deux ensembles distincts.
+\begin{table}[H]\centering\caption{Test final du champion V2}
+\begin{tabular}{lrrr}\toprule Étiquette réelle & Prédite conforme & Prédite défectueuse & Total\\\midrule
+Conforme &76&1&77\\ Défectueuse &1&115&116\\\midrule Total &77&116&193\\\bottomrule\end{tabular}\end{table}
+\clearpage
+\subsection{Lecture des indicateurs et des erreurs}
+Le rappel vaut $115/(115+1)=99,14\,\%$ : il répond à la question « parmi les pièces étiquetées défectueuses, combien déclenchent une alerte ? ». La précision vaut également $115/(115+1)=99,14\,\%$ : elle répond à la question inverse, « parmi les alertes, combien correspondent à un défaut étiqueté ? ». Les valeurs coïncident ici parce qu’il y a exactement une fausse alerte et un défaut manqué. L’exactitude est de $191/193=98,96\,\%$ et le F1 macro de 0,9892. Les deux cibles de classement sont atteintes sur Casting.
+\begin{table}[H]\centering\caption{Les deux erreurs du test, identifiées par leur nom dans le manifeste}
+\begin{tabularx}{\linewidth}{lrrX}\toprule Fichier & Score & Seuil & Conséquence\\\midrule
+\texttt{cast\_def\_0\_1112.jpeg} &0,0020&0,50&Un défaut étiqueté est accepté.\\
+\texttt{cast\_ok\_0\_8723.jpeg} &0,9576&0,50&Une pièce conforme serait revue inutilement.\\\bottomrule\end{tabularx}\end{table}
+Aucune de ces erreurs n’est proche de la frontière. Une revue limitée aux scores voisins de 0,50 les aurait manquées. Comme la base n’indique pas l’emplacement du défaut, attribuer ces échecs à une rayure ou à un bord recadré serait spéculatif. Il faudrait faire annoter les deux photos et tester une modification sur de nouveaux lots.
+
+\subsection{Évaluation de l’agent et limites du protocole}
+Le dossier de l’agent décrit 22 scénarios attendus pour une cible de 20. Les essais couvrent entre autres lot mixte, entrée manquante, rôles, panne du rédacteur et confirmations concurrentes. Un lot mixte a aussi été analysé avec Qwen local. Les 22 scénarios documentés et les 18 tests de la suite de livraison sont des unités différentes ; aucun taux de 22 succès indépendants n’est revendiqué.
+
+Le mode binaire donne 193 décisions pour 193 images décodables, soit 100\,\% de couverture. La cible initiale de mesure \emph{avant et après} abstention reste partielle. Les photos proviennent d’une seule collection et ne sont pas identifiées par série de fabrication. Une nouvelle usine, un éclairage différent ou une fréquence de défauts plus faible peuvent changer le rendement des alertes.
+\clearpage

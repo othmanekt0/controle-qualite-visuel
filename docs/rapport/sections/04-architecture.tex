@@ -1,0 +1,10 @@
+\section{Architecture}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\insererfigure{architecture.png}{0.94}{Architecture du dossier de lancement. La chaîne livrée est précisée ci-dessous.}{fig:architecture}
+\subsection{Parcours d’une requête}
+Le navigateur ou Streamlit envoie les fichiers à FastAPI avec une clé de contrôleur. Pour chaque entrée valide, le service vérifie le format, décode l’image et applique V2. Il associe au numéro d’entrée le score et le verdict. Un fichier refusé conserve une ligne portant le motif de l’erreur. L’orchestrateur additionne les résultats par catégorie et prépare la synthèse. La réponse immédiate contient le brouillon et son identifiant.
+
+Un second appel authentifié confirme le rapport enregistré dans SQLite. Une confirmation répétée conserve le premier horodatage. Le lecteur peut reprendre le rapport dans l’autre interface ou télécharger les lignes au format CSV. Les octets des images soumises ne sont pas archivés par l’application.
+\subsection{Justification des composants}
+FastAPI expose un contrat HTTP typé partagé par les clients Python, web et Java \citep{fastapi}. Ce découplage évite de réimplémenter le modèle dans chaque interface. SQLite apporte des transactions et un fichier local transportable ; un serveur PostgreSQL se justifierait davantage pour plusieurs instances. La tête logistique sur extracteur figé réduit le coût de réentraînement face à un ajustement intégral du réseau. Pour le texte, un gabarit local assure la continuité du service quand le modèle de langage est indisponible. Le modèle de langage reçoit les propositions de phrases produites à partir des compteurs.
+\clearpage

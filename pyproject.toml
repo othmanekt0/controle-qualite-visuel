@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "controle-qualite-visuel"
+version = "1.0.0"
+description = "Contrôle de lots de pièces industrielles avec MobileNetV3, FastAPI et Streamlit"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch==2.8.0", "torchvision==0.23.0", "numpy==2.2.6", "Pillow==13.0.0",
+  "fastapi==0.165.2", "python-multipart==0.0.34", "uvicorn==0.56.0",
+  "streamlit==1.68.0", "requests==2.34.2",
+]
+
+[project.scripts]
+controle-qualite = "controle_qualite_visuel.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["controle_qualite_visuel"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"api/main.py" = "controle_qualite_visuel/api/main.py"
+"src/candidat.py" = "controle_qualite_visuel/src/candidat.py"
+"src/agent_lots.py" = "controle_qualite_visuel/src/agent_lots.py"
+"ui/app.py" = "controle_qualite_visuel/ui/app.py"
+"ui/web" = "controle_qualite_visuel/ui/web"
+"models/candidat-v2.pt" = "controle_qualite_visuel/models/candidat-v2.pt"
+"docs/resultats/test-final-v2.json" = "controle_qualite_visuel/docs/resultats/test-final-v2.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["/api/*.py", "/controle_qualite_visuel/*.py", "/src/*.py", "/ui/*.py", "/ui/web",
+           "/data/sample", "/data/partitions", "/data/raw/*.dvc", "/models/*.dvc",
+           "/docs", "/scripts/*.py", "/tests/*.py", "/examples/*.java",
+           "/requirements*.txt", "/README.md", "/Dockerfile", "/.dockerignore",
+           "/.github/workflows", "/dvc.yaml", "/dvc.lock", "/params.yaml", "/pyproject.toml"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"models/candidat-v2.pt" = "models/candidat-v2.pt"
+"models/candidat-v1.pt" = "models/candidat-v1.pt"
+"models/reference-v1.json" = "models/reference-v1.json"
