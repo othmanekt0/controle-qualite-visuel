@@ -14,13 +14,15 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, UploadF
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
 from PIL import Image
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictBool
 
 from src.candidat import construire_reseau, preparer_photo, scores
+from src import agent_lots
 
 RACINE = Path(__file__).resolve().parents[1]
 MAX_OCTETS = 10 * 1024 * 1024
 MAX_PIXELS = 16_000_000
+MAX_LOT_OCTETS = 40 * 1024 * 1024
 FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG"}
 CLE = APIKeyHeader(name="X-API-Key", auto_error=False)
 
@@ -50,6 +52,8 @@ async def demarrer(app: FastAPI):
     app.state.modele = reseau, etat["coefficients"], etat["interception"]
     app.state.version = rapport["champion"]
     app.state.seuil = rapport["seuil"]
+    app.state.base_lots = Path(os.getenv("CQ_BASE_LOTS", RACINE / "data/local/rapports.sqlite3"))
+    agent_lots.initialiser(app.state.base_lots)
     yield
 
 
@@ -75,10 +79,17 @@ def modele(request: Request):
     return {"version": request.app.state.version, "seuil": request.app.state.seuil}
 
 
-@routes.post("/predict", response_model=Prediction)
-def predire(request: Request, photo: UploadFile, profil: Annotated[str, Depends(role)]):
+def controleur(profil: Annotated[str, Depends(role)]):
     if profil != "controleur":
         raise erreur(403, "ROLE_INSUFFISANT")
+
+
+@routes.post("/predict", response_model=Prediction, dependencies=[Depends(controleur)])
+def predire(request: Request, photo: UploadFile):
+    return classer_photo(request, photo)
+
+
+def classer_photo(request: Request, photo: UploadFile) -> Prediction:
     if photo.content_type not in FORMATS:
         raise erreur(415, "FORMAT_NON_PRIS_EN_CHARGE")
     contenu = photo.file.read(MAX_OCTETS + 1)
@@ -100,6 +111,51 @@ def predire(request: Request, photo: UploadFile, profil: Annotated[str, Depends(
     seuil = request.app.state.seuil
     return Prediction(version=request.app.state.version, seuil=seuil, score_defaut=score,
                       verdict="defectueuse" if score >= seuil else "conforme")
+
+
+class Confirmation(BaseModel):
+    confirmer: StrictBool
+
+
+@routes.post("/lots", status_code=201, dependencies=[Depends(controleur)])
+def analyser_lot(request: Request, photos: list[UploadFile]):
+    if len(photos) > 20 or sum(p.size or 0 for p in photos) > MAX_LOT_OCTETS:
+        raise erreur(413, "LOT_TROP_GRAND")
+    lignes = []
+    for numero, photo in enumerate(photos, 1):
+        ligne = {"numero": numero, "nom": photo.filename}
+        try:
+            resultat = classer_photo(request, photo)
+            ligne.update(verdict=resultat.verdict, score_defaut=resultat.score_defaut)
+        except HTTPException as exc:
+            ligne["erreur"] = exc.detail["code"]
+        lignes.append(ligne)
+    if all("erreur" in r for r in lignes):
+        raise HTTPException(422, detail={"code": "AUCUNE_PHOTO_CLASSABLE", "photos": lignes})
+    rapport = agent_lots.preparer(lignes, request.app.state.version, request.app.state.seuil,
+                                  os.getenv("CQ_OLLAMA_MODELE", "qwen3:1.7b"), int(os.getenv("CQ_OLLAMA_PORT", "11434")))
+    base = request.app.state.base_lots
+    agent_lots.enregistrer(base, rapport)
+    return agent_lots.consulter(base, rapport["id"])
+
+
+def lire_rapport(request, identifiant, *, confirmer=False):
+    rapport = agent_lots.consulter(request.app.state.base_lots, identifiant, confirmer=confirmer)
+    if rapport is None:
+        raise erreur(404, "RAPPORT_INCONNU")
+    return rapport
+
+
+@routes.get("/lots/{identifiant}", dependencies=[Depends(role)])
+def lire_lot(request: Request, identifiant: str):
+    return lire_rapport(request, identifiant)
+
+
+@routes.post("/lots/{identifiant}/confirmation", dependencies=[Depends(controleur)])
+def confirmer_lot(request: Request, identifiant: str, decision: Confirmation):
+    if not decision.confirmer:
+        raise erreur(422, "CONFIRMATION_REQUISE")
+    return lire_rapport(request, identifiant, confirmer=True)
 
 
 def creer_app() -> FastAPI:
