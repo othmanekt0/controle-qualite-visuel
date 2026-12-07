@@ -1,0 +1,4 @@
+-r requirements-candidat.txt
+fastapi==0.165.2
+uvicorn==0.56.0
+python-multipart==0.0.34
