@@ -6,7 +6,7 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Les partitions des 1 300 photos sont figées. Après réentraînement sur 904 photos, MobileNetV3 V2 détecte les 116 défauts de la validation, avec trois fausses alertes. DVC reproduit le calcul et MLflow conserve les deux versions du candidat. Le test final reste réservé.
+Après réentraînement sur 904 photos et sélection sur la validation, MobileNetV3 V2 a été évalué sur 193 photos réservées au test final. Il détecte 115 des 116 pièces défectueuses et signale à tort une pièce conforme. Les scores individuels et la matrice de confusion sont publiés ci-dessous.
 
 | Document | Contenu |
 | --- | --- |
@@ -16,6 +16,7 @@ Les partitions des 1 300 photos sont figées. Après réentraînement sur 904 ph
 | [Candidat MobileNetV3 et comparaison](docs/etape5-candidat.md) | Essayer le candidat et comparer les deux modèles sur les mêmes photos |
 | [Reproduction avec DVC](docs/etape6-dvc.md) | Récupérer les entrées versionnées, recalculer le pipeline et vérifier les empreintes |
 | [Réentraînement et registre MLflow](docs/etape7-mlflow.md) | Comparer V1 et V2, reproduire la décision et consulter le champion |
+| [Test final du champion V2](docs/etape8-test-final.md) | Résultats sur 193 photos, deux erreurs de classification et procédure de vérification |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |

@@ -1,0 +1,20 @@
+{
+  "champion": "candidat-v2",
+  "sha256_modele": "f918b9b9b17a782ac3c6178fcd7712a6af30bac595325192cf45b2343fcdfd10",
+  "sha256_manifeste": "468f7b7eca8a4624e56cc16fd779a4bc8338995265f1835135bb5655da8af8b0",
+  "seuil": 0.5,
+  "partition": "test",
+  "photos": 193,
+  "couverture": 1.0,
+  "mesures": {
+    "conformes_reconnues": 76,
+    "fausses_alertes": 1,
+    "defauts_manques": 1,
+    "defauts_detectes": 115,
+    "rappel_defauts": 0.9913793103448276,
+    "precision_alertes": 0.9913793103448276,
+    "f1_macro": 0.9891961486789074,
+    "exactitude": 0.9896373056994818
+  },
+  "cibles_atteintes": true
+}

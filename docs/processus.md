@@ -11,7 +11,7 @@ Chaque étape sera expliquée, vérifiée puis soumise à la validation de l'uti
 | 5 | Entraînement et qualification | Candidats comparés, seuils, erreurs et modèle sauvegardé |
 | 6 | DVC | Données référencées, pipeline, paramètres, lock, push et pull vérifiés |
 | 7 | MLflow et réentraînement | Runs, lot supplémentaire, registre, promotion acceptée et refusée |
-| 8 | API | Routes v1, images, clés et rôles, erreurs et CORS |
+| 8 | Qualification finale du champion, puis API | [Test final du classifieur](etape8-test-final.md). Volet API prévu ensuite : routes v1, images, clés et rôles, erreurs et CORS |
 | 9 | Agent | Outils de classification et de synthèse, rapports et confirmation humaine |
 | 10 | Interfaces | Web, Streamlit, graphiques, export, exemple Java et tests d'indisponibilité |
 | 11 | Livraison | Tests CI, Docker, roue et source, installation hors dépôt et release |
