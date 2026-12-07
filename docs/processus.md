@@ -12,7 +12,7 @@ Chaque étape sera expliquée, vérifiée puis soumise à la validation de l'uti
 | 6 | DVC | Données référencées, pipeline, paramètres, lock, push et pull vérifiés |
 | 7 | MLflow et réentraînement | Runs, lot supplémentaire, registre, promotion acceptée et refusée |
 | 8 | Qualification finale du champion, puis API | [Test final du classifieur](etape8-test-final.md) et [API de prédiction](etape8-api.md) avec envoi de photo, clés, rôles, erreurs et CORS |
-| 9 | Agent | Outils de classification et de synthèse, rapports et confirmation humaine |
+| 9 | Agent | [Agent de lot, synthèse et confirmation](etape9-agent.md) · [Scénarios de vérification](scenarios-agent.md) |
 | 10 | Interfaces | Web, Streamlit, graphiques, export, exemple Java et tests d'indisponibilité |
 | 11 | Livraison | Tests CI, Docker, roue et source, installation hors dépôt et release |
 | 12 | Rapport et soutenance | Modèle LaTeX, résultats mesurés, contributions et déclaration IA |

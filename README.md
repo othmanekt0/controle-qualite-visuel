@@ -18,6 +18,7 @@ Après réentraînement sur 904 photos et sélection sur la validation, MobileNe
 | [Réentraînement et registre MLflow](docs/etape7-mlflow.md) | Comparer V1 et V2, reproduire la décision et consulter le champion |
 | [Test final du champion V2](docs/etape8-test-final.md) | Résultats sur 193 photos, deux erreurs de classification et procédure de vérification |
 | [Envoyer une photo à FastAPI](docs/etape8-api.md) | Lancer le serveur, essayer Swagger et interpréter le score de défaut de V2 |
+| [Analyser un lot et confirmer le rapport](docs/etape9-agent.md) | Plusieurs photos, synthèse locale et confirmation du contrôleur |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |

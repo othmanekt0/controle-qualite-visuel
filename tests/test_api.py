@@ -1,6 +1,8 @@
 import os
 import unittest
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -12,7 +14,8 @@ from api import main
 class ApiPhotoTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        config = {"CQ_CLE_CONTROLEUR": "test-controleur", "CQ_CLE_LECTEUR": "test-lecteur",
+        base = Path(cls.enterClassContext(TemporaryDirectory())) / "rapports.sqlite3"
+        config = {"CQ_BASE_LOTS": str(base), "CQ_CLE_CONTROLEUR": "test-controleur", "CQ_CLE_LECTEUR": "test-lecteur",
                   "CQ_ORIGINES": "http://localhost:8501"}
         cls.enterClassContext(patch.dict(os.environ, config))
         cls.client = cls.enterClassContext(TestClient(main.creer_app()))
