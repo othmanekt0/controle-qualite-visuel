@@ -136,3 +136,70 @@ stages:
       hash: md5
       md5: b91958dcf63c49502a2d2523e4727258
       size: 3843129
+  reentrainement:
+    cmd: python -m src.reentrainer --regularisation-inverse 1.0
+    deps:
+    - path: data/partitions/reference-v1.csv
+      hash: md5
+      md5: 8b8496631a349627f43fbe4e7079a424
+      size: 161570
+    - path: data/raw/casting.zip
+      hash: md5
+      md5: f093b0e5ac54acf94ffec7c8bf1b9ff9
+      size: 104965698
+    - path: docs/resultats/validation-appariee.csv
+      hash: md5
+      md5: be16a6e27f18863580cc7c14c8ccdaec
+      size: 15541
+    - path: models/candidat-v1.pt
+      hash: md5
+      md5: b91958dcf63c49502a2d2523e4727258
+      size: 3843129
+    - path: requirements-candidat.txt
+      hash: md5
+      md5: 95274c2a384f910d691449c5b4405369
+      size: 116
+    - path: requirements.txt
+      hash: md5
+      md5: 31d7d0a68b1c600407b5f4f1cb209f4c
+      size: 62
+    - path: src/candidat.py
+      hash: md5
+      md5: e396abf423ba7674bec70cf0bfc6ff4e
+      size: 1871
+    - path: src/comparer_candidat.py
+      hash: md5
+      md5: 90fc267235149ee7d7e82291c100f342
+      size: 5800
+    - path: src/donnees.py
+      hash: md5
+      md5: 64dd83a18bcdaafd646cd131c45e7809
+      size: 4987
+    - path: src/entrainer_reference.py
+      hash: md5
+      md5: d3998b4265ce50f0e3e7d57002927bb0
+      size: 4051
+    - path: src/reentrainer.py
+      hash: md5
+      md5: b1ae13def473dc510f9cc1e1f83dfd67
+      size: 4675
+    - path: src/reference.py
+      hash: md5
+      md5: 0ed01a475b4a40e15da64442f4e6e4fb
+      size: 1811
+    params:
+      params.yaml:
+        candidat.regularisation_inverse: 1.0
+    outs:
+    - path: docs/resultats/reentrainement.json
+      hash: md5
+      md5: 997015fd879d9ff1967e6fb83d14f828
+      size: 1051
+    - path: docs/resultats/validation-reentrainement.csv
+      hash: md5
+      md5: f3ae51ce5b845688f9c93a98beb0bbcb
+      size: 15596
+    - path: models/candidat-v2.pt
+      hash: md5
+      md5: 77575af0d8f006e10d68a1a847f5eb40
+      size: 3843129

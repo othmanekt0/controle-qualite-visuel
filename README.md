@@ -6,7 +6,7 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Les partitions des 1 300 photos sont figées. DVC enchaîne leur préparation, l’entraînement de la référence et la comparaison avec le candidat MobileNetV3 sur les mêmes 193 photos de validation.
+Les partitions des 1 300 photos sont figées. Après réentraînement sur 904 photos, MobileNetV3 V2 détecte les 116 défauts de la validation, avec trois fausses alertes. DVC reproduit le calcul et MLflow conserve les deux versions du candidat. Le test final reste réservé.
 
 | Document | Contenu |
 | --- | --- |
@@ -15,6 +15,7 @@ Les partitions des 1 300 photos sont figées. DVC enchaîne leur préparation, l
 | [Préparation et modèle de référence](docs/etape4-reference.md) | Tester une photo, reproduire l’entraînement et interpréter la validation |
 | [Candidat MobileNetV3 et comparaison](docs/etape5-candidat.md) | Essayer le candidat et comparer les deux modèles sur les mêmes photos |
 | [Reproduction avec DVC](docs/etape6-dvc.md) | Récupérer les entrées versionnées, recalculer le pipeline et vérifier les empreintes |
+| [Réentraînement et registre MLflow](docs/etape7-mlflow.md) | Comparer V1 et V2, reproduire la décision et consulter le champion |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |

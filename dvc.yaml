@@ -54,3 +54,29 @@ stages:
     metrics:
       - docs/resultats/comparaison-v1.json:
           cache: false
+
+  reentrainement:
+    cmd: python -m src.reentrainer --regularisation-inverse ${candidat.regularisation_inverse}
+    params:
+      - candidat.regularisation_inverse
+    deps:
+      - data/partitions/reference-v1.csv
+      - data/raw/casting.zip
+      - models/candidat-v1.pt
+      - docs/resultats/validation-appariee.csv
+      - requirements.txt
+      - requirements-candidat.txt
+      - src/candidat.py
+      - src/comparer_candidat.py
+      - src/donnees.py
+      - src/entrainer_reference.py
+      - src/reference.py
+      - src/reentrainer.py
+    outs:
+      - models/candidat-v2.pt:
+          cache: false
+      - docs/resultats/validation-reentrainement.csv:
+          cache: false
+    metrics:
+      - docs/resultats/reentrainement.json:
+          cache: false
