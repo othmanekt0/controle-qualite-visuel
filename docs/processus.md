@@ -23,4 +23,4 @@ DVC, MLflow et les tests seront introduits progressivement dès les premiers ess
 
 Le premier commit contient le cadrage. Les suivants décriront chaque étape réellement effectuée et ses vérifications. Le dossier de lancement suivra le circuit de relecture du professeur. Les données complètes seront gérées selon leur licence avec DVC. Les fichiers de distribution seront joints aux releases. Les secrets seront fournis par l'environnement local.
 
-Le dépôt local sera raccordé à GitHub lorsque l'URL du nouveau dépôt sera disponible.
+Le dépôt local et la copie du Bureau suivent le même projet. [Dépôt GitHub](https://github.com/othmanekt0/controle-qualite-visuel)

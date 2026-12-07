@@ -11,3 +11,9 @@ La fiche du fournisseur décrit une version de 1 300 images sans augmentation pr
 La documentation et ses liens locaux sont vérifiés avant le premier commit. Aucun entraînement ou score de modèle n'est déclaré à cette étape.
 
 Validation et relecture du cadrage en attente. Publication GitHub en attente de l'URL du nouveau dépôt. Le projet actif devient le contrôle qualité visuel.
+
+## 7 décembre 2026 — Étape 2
+
+Le cadrage a été publié dans le commit `65be341` et le projet cloné sur le Bureau. Othmane a demandé de poursuivre et a précisé qu'il travaille seul pour le moment. Les rôles du trinôme restent des propositions pour la suite.
+
+L'archive Casting a été récupérée depuis Kaggle. Le script a décodé 1 300 originaux et vérifié les effectifs et les doublons exacts. La procédure et les résultats figurent dans le [relevé d'inspection](inventaire-images.md). Les partitions, l'entraînement et la relecture par un camarade restent à faire.

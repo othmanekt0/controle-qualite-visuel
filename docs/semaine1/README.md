@@ -11,7 +11,7 @@ Le modèle du professeur demande quatre livrables sur quatre à six pages avec m
 | 3. Architecture et maquettes | BARRA Mohammed | KABBAJ Othmane | À réaliser |
 | 4. Pipeline des tâches | KABBAJ Othmane consolide | BARRA Mohammed | Chaque membre ajoutera ses tâches |
 
-Ces responsabilités attendent confirmation. Les contributions et relectures réelles seront inscrites dans chaque livrable.
+Othmane assure seul le travail actuel, avec assistance IA. Le tableau propose une répartition pour la suite. Abderahmane et Mohammed pourront confirmer leurs tâches et signer leurs contributions et relectures une fois réalisées.
 
 ## Circuit GitHub
 

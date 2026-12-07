@@ -6,11 +6,12 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Étape 1 préparée, en attente de validation. Aucun modèle n'est encore entraîné. Les données et l'environnement seront préparés après validation du cadrage.
+Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Casting ont été décodées et inventoriées. Othmane assure actuellement la préparation avec assistance IA.
 
 | Document | Contenu |
 | --- | --- |
 | [Descriptif](docs/semaine1/1-descriptif.md) | Besoin, fonctionnalités, cibles et limites |
+| [Inspection des images](docs/inventaire-images.md) | Acquisition, environnement, licence et résultats reproductibles |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
@@ -25,9 +26,9 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 Les responsabilités attendent confirmation. Chaque membre contribuera sous son identité et les relectures seront consignées après réalisation.
 
-## Données candidates
+## Données retenues
 
-La fiche [Casting product image data for quality inspection](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) décrit notamment 1 300 photos de pièces moulées sans augmentation préalable, dont 519 conformes et 781 défectueuses. Ces effectifs seront contrôlés sur les fichiers acquis. Sa licence affichée est CC BY-NC-ND 4.0. Les conditions d'utilisation et de publication des échantillons seront documentées avant redistribution.
+L'inventaire confirme 519 photos étiquetées conformes et 781 défectueuses. La procédure d'acquisition et les conditions de partage figurent dans le relevé d'inspection ci-dessus.
 
 ## Architecture envisagée
 
@@ -46,4 +47,4 @@ flowchart LR
     E[MLflow] -. expériences .-> T
 ```
 
-Les versions logicielles et commandes d'installation seront fixées et testées pendant la préparation de l'environnement. Le dépôt GitHub sera raccordé lorsque son URL sera disponible.
+L'inspection utilise Python 3.11 et Pillow. Les dépendances nécessaires à cette étape figurent dans `requirements.txt`.
