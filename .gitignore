@@ -19,6 +19,8 @@ models/*
 !models/.gitkeep
 !models/reference-v1.json
 !models/candidat-v1.pt
+!models/*.dvc
+!models/.gitignore
 mlruns/
 mlartifacts/
 mlflow.db*

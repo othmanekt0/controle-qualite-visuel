@@ -1,0 +1,4 @@
+reference:
+  regularisation_inverse: 1.0
+candidat:
+  regularisation_inverse: 1.0

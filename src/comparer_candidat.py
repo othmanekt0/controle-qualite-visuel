@@ -1,5 +1,6 @@
 """Entraîner la tête sur 710 photos et comparer les deux modèles sur 193 paires."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -44,7 +45,7 @@ def mesurer(verites, scores):
 
 
 @torch.inference_mode()
-def main():
+def main(regularisation_inverse=1.0):
     verifier_archive()
     if hashlib.sha256(MANIFESTE.read_bytes()).hexdigest() != MANIFESTE_SHA:
         raise ValueError("Partitions différentes de la référence.")
@@ -64,7 +65,7 @@ def main():
         x = np.concatenate([reseau(images).double().numpy() for images, _ in lots(archive, train)])
     y_train = [r["classe"] == "defectueuse" for r in train]
     normalisation = StandardScaler().fit(x)
-    tete = LogisticRegression(C=1, solver="liblinear", random_state=SEED, max_iter=1000)
+    tete = LogisticRegression(C=regularisation_inverse, solver="liblinear", random_state=SEED, max_iter=1000)
     tete.fit(normalisation.transform(x), y_train)
     # Replier la standardisation dans la tête linéaire pour l'inférence autonome.
     coeff = tete.coef_[0] / normalisation.scale_
@@ -106,4 +107,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--regularisation-inverse", type=float, default=1.0)
+    main(parser.parse_args().regularisation_inverse)
