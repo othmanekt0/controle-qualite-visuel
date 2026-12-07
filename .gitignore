@@ -9,13 +9,13 @@ htmlcov/
 .env
 .env.*
 !.env.example
-data/raw/*
+data/raw/?*
 !data/raw/.gitkeep
 !data/raw/*.dvc
 !data/raw/.gitignore
 data/processed/*
 !data/processed/.gitkeep
-models/*
+models/?*
 !models/.gitkeep
 !models/reference-v1.json
 !models/candidat-v1.pt
