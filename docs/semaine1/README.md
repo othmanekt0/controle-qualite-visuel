@@ -1,0 +1,28 @@
+# Organisation du dossier de lancement
+
+Le modèle du professeur demande quatre livrables sur quatre à six pages avec maquettes, un rédacteur et un relecteur distincts, un échantillon de moins de 10 Mo et un suivi par issues et pull requests approuvées.
+
+## Répartition proposée
+
+| Livrable | Responsable proposé | Relecteur proposé | État |
+| --- | --- | --- | --- |
+| [1. Descriptif](1-descriptif.md) | KABBAJ Othmane | NAHHAL Abderahmane | Préparé avec assistance IA, à valider |
+| 2. Dataset et échantillon | NAHHAL Abderahmane | BARRA Mohammed | À réaliser |
+| 3. Architecture et maquettes | BARRA Mohammed | KABBAJ Othmane | À réaliser |
+| 4. Pipeline des tâches | KABBAJ Othmane consolide | BARRA Mohammed | Chaque membre ajoutera ses tâches |
+
+Ces responsabilités attendent confirmation. Les contributions et relectures réelles seront inscrites dans chaque livrable.
+
+## Circuit GitHub
+
+Chaque rédacteur prépare sa partie sur une branche et ouvre une pull request. Le relecteur vérifie les critères et approuve avant fusion. Les tâches d'un à deux jours sont créées comme issues. Le coordinateur pose le tag `semaine1-remis` après remise des quatre livrables et prévient l'enseignant.
+
+## Contrôles avant remise
+
+- [ ] Descriptif validé et relu.
+- [ ] Données acquises, licence examinée, source de repli et échantillon autorisé vérifiés.
+- [ ] Au moins 20 scénarios d'évaluation définis.
+- [ ] Architecture et deux à quatre écrans disponibles.
+- [ ] Chaque membre a ajouté ses tâches, charge équilibrée.
+- [ ] Quatre pull requests relues et fusionnées.
+- [ ] Tag de remise et retour de l'enseignant consignés.

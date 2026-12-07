@@ -1,0 +1,26 @@
+# Processus du cours et publications
+
+Chaque étape sera expliquée, vérifiée puis soumise à la validation de l'utilisateur avant de passer à la suivante. Le journal conservera le travail réellement effectué et son état de publication.
+
+| Étape | Travail | Preuves à publier |
+| --- | --- | --- |
+| 1 | Cadrage et organisation | Descriptif, processus et premier commit |
+| 2 | Environnement et données | Versions, licence, acquisition, inventaire et inspection des images |
+| 3 | Dossier de lancement | Dataset, échantillon autorisé, architecture, écrans, tâches et PR relues |
+| 4 | Préparation et référence | Partitions figées, doublons, prétraitement et modèle simple |
+| 5 | Entraînement et qualification | Candidats comparés, seuils, erreurs et modèle sauvegardé |
+| 6 | DVC | Données référencées, pipeline, paramètres, lock, push et pull vérifiés |
+| 7 | MLflow et réentraînement | Runs, lot supplémentaire, registre, promotion acceptée et refusée |
+| 8 | API | Routes v1, images, clés et rôles, erreurs et CORS |
+| 9 | Agent | Outils de classification et de synthèse, rapports et confirmation humaine |
+| 10 | Interfaces | Web, Streamlit, graphiques, export, exemple Java et tests d'indisponibilité |
+| 11 | Livraison | Tests CI, Docker, roue et source, installation hors dépôt et release |
+| 12 | Rapport et soutenance | Modèle LaTeX, résultats mesurés, contributions et déclaration IA |
+
+DVC, MLflow et les tests seront introduits progressivement dès les premiers essais. Le calendrier sera fixé après confirmation de la date officielle de remise.
+
+## Versionnement
+
+Le premier commit contient le cadrage. Les suivants décriront chaque étape réellement effectuée et ses vérifications. Le dossier de lancement suivra le circuit de relecture du professeur. Les données complètes seront gérées selon leur licence avec DVC. Les fichiers de distribution seront joints aux releases. Les secrets seront fournis par l'environnement local.
+
+Le dépôt local sera raccordé à GitHub lorsque l'URL du nouveau dépôt sera disponible.
