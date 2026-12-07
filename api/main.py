@@ -19,8 +19,12 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel, Field, StrictBool
 
-from src.candidat import construire_reseau, preparer_photo, scores
-from src import agent_lots
+if __package__ == "api":
+    from src.candidat import construire_reseau, preparer_photo, scores
+    from src import agent_lots
+else:
+    from controle_qualite_visuel.src.candidat import construire_reseau, preparer_photo, scores
+    from controle_qualite_visuel.src import agent_lots
 
 RACINE = Path(__file__).resolve().parents[1]
 MAX_OCTETS = 10 * 1024 * 1024
@@ -55,7 +59,8 @@ async def demarrer(app: FastAPI):
     app.state.modele = reseau, etat["coefficients"], etat["interception"]
     app.state.version = rapport["champion"]
     app.state.seuil = rapport["seuil"]
-    app.state.base_lots = Path(os.getenv("CQ_BASE_LOTS", RACINE / "data/local/rapports.sqlite3"))
+    stockage = RACINE if __package__ == "api" else Path.cwd()
+    app.state.base_lots = Path(os.getenv("CQ_BASE_LOTS", stockage / "data/local/rapports.sqlite3"))
     agent_lots.initialiser(app.state.base_lots)
     yield
 

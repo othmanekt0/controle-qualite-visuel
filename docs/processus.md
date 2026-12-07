@@ -14,7 +14,7 @@ Chaque étape sera expliquée, vérifiée puis soumise à la validation de l'uti
 | 8 | Qualification finale du champion, puis API | [Test final du classifieur](etape8-test-final.md) et [API de prédiction](etape8-api.md) avec envoi de photo, clés, rôles, erreurs et CORS |
 | 9 | Agent | [Agent de lot, synthèse et confirmation](etape9-agent.md) · [Scénarios de vérification](scenarios-agent.md) |
 | 10 | Interfaces | [Web et Streamlit](etape10-interfaces.md), compteurs et graphiques, export CSV commun, client Java et essai de coupure de l’API |
-| 11 | Livraison | Tests CI, Docker, roue et source, installation hors dépôt et release |
+| 11 | Livraison | [GitHub Actions, Docker, distributions Python et installation hors dépôt](etape11-livraison.md) |
 | 12 | Rapport et soutenance | Modèle LaTeX, résultats mesurés, contributions et déclaration IA |
 
 DVC, MLflow et les tests seront introduits progressivement dès les premiers essais. Le calendrier sera fixé après confirmation de la date officielle de remise.
