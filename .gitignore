@@ -19,6 +19,7 @@ models/?*
 !models/.gitkeep
 !models/reference-v1.json
 !models/candidat-v1.pt
+!models/candidat-v2.pt
 !models/*.dvc
 !models/.gitignore
 mlruns/
