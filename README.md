@@ -6,12 +6,13 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Casting ont été décodées et inventoriées.
+Les partitions des 1 300 photos sont figées. La première référence CPU est entraînée et disponible pour classer une photo en ligne de commande.
 
 | Document | Contenu |
 | --- | --- |
 | [Descriptif](docs/semaine1/1-descriptif.md) | Besoin, fonctionnalités, cibles et limites |
 | [Inspection des images](docs/inventaire-images.md) | Acquisition, environnement, licence et résultats reproductibles |
+| [Préparation et modèle de référence](docs/etape4-reference.md) | Tester une photo, reproduire l’entraînement et interpréter la validation |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
