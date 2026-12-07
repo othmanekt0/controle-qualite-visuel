@@ -1,0 +1,31 @@
+{
+  "sha256_manifeste": "468f7b7eca8a4624e56cc16fd779a4bc8338995265f1835135bb5655da8af8b0",
+  "poids_imagenet_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "graine": 22,
+  "apprentissage": 710,
+  "validation": 193,
+  "seuil": 0.5,
+  "reference": {
+    "conformes_reconnues": 65,
+    "fausses_alertes": 12,
+    "defauts_manques": 10,
+    "defauts_detectes": 106,
+    "rappel_defauts": 0.9137931034482759,
+    "precision_alertes": 0.8983050847457628,
+    "f1_macro": 0.8806230319388214,
+    "exactitude": 0.8860103626943006
+  },
+  "candidat": {
+    "conformes_reconnues": 74,
+    "fausses_alertes": 3,
+    "defauts_manques": 1,
+    "defauts_detectes": 115,
+    "rappel_defauts": 0.9913793103448276,
+    "precision_alertes": 0.9745762711864406,
+    "f1_macro": 0.9782950967161493,
+    "exactitude": 0.9792746113989638
+  },
+  "erreurs_corrigees": 19,
+  "nouvelles_erreurs": 1,
+  "modele_retenu_sur_validation": "candidat-v1"
+}

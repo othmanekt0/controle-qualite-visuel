@@ -18,6 +18,7 @@ data/processed/*
 models/*
 !models/.gitkeep
 !models/reference-v1.json
+!models/candidat-v1.pt
 mlruns/
 mlartifacts/
 mlflow.db*
