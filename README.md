@@ -13,6 +13,7 @@ Les partitions des 1 300 photos sont figées. La première référence CPU est e
 | [Descriptif](docs/semaine1/1-descriptif.md) | Besoin, fonctionnalités, cibles et limites |
 | [Inspection des images](docs/inventaire-images.md) | Acquisition, environnement, licence et résultats reproductibles |
 | [Préparation et modèle de référence](docs/etape4-reference.md) | Tester une photo, reproduire l’entraînement et interpréter la validation |
+| [Candidat MobileNetV3 et comparaison](docs/etape5-candidat.md) | Essayer le candidat et comparer les deux modèles sur les mêmes photos |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
