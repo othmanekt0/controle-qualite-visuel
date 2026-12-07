@@ -1,8 +1,9 @@
+import csv
 import json
 import os
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -66,6 +67,27 @@ class LotTest(unittest.TestCase):
             self.assertEqual(rep.status_code, 404)
         with patch.object(main, "MAX_LOT_OCTETS", 1):
             self.assertEqual(self.api.post("/v1/lots", files=self.photos).status_code, 413)
+
+    def test_export_csv(self):
+        photo = self.photos[0][1]
+        fichiers = [("photos", ('=pièce;"A".jpeg', photo[1], photo[2])), self.invalide]
+        lot = self.api.post("/v1/lots", files=fichiers).json()
+        chemin = "/v1/lots/" + lot["id"]
+        for etat in ("brouillon", "confirme"):
+            if etat == "confirme":
+                self.api.post(chemin + "/confirmation", json={"confirmer": True}).raise_for_status()
+            rep = self.api.get(chemin + "/export.csv", headers={"X-API-Key": "lect-test"})
+            self.assertEqual(rep.status_code, 200)
+            self.assertIn(lot["id"], rep.headers["content-disposition"])
+            lignes = list(csv.DictReader(StringIO(rep.content.decode("utf-8-sig")), delimiter=";"))
+            self.assertEqual(len(lignes), 2)
+            self.assertEqual(lignes[0]["nom"], "'" + lot["photos"][0]["nom"])
+            self.assertEqual(lignes[0]["etat"], etat)
+            self.assertEqual(bool(lignes[0]["confirme_le"]), etat == "confirme")
+            self.assertEqual(float(lignes[0]["score_defaut"]), lot["photos"][0]["score_defaut"])
+            self.assertEqual(lignes[1]["erreur"], "IMAGE_ILLISIBLE")
+        self.assertEqual(self.api.get(chemin + "/export.csv", headers={"X-API-Key": ""}).status_code, 401)
+        self.assertEqual(self.api.get("/v1/lots/inconnu/export.csv").status_code, 404)
 
     def test_format_et_seuil(self):
         fichier = ("photos", ("texte", b"abc", "text/plain"))
