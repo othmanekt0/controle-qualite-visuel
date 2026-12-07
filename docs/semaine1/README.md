@@ -9,7 +9,7 @@ Le modèle du professeur demande quatre livrables sur quatre à six pages avec m
 | [1. Descriptif](1-descriptif.md) | KABBAJ Othmane | NAHHAL Abderahmane | Préparé avec assistance IA, à valider |
 | [2. Dataset et échantillon](2-dataset.md) | NAHHAL Abderahmane (proposé) | BARRA Mohammed | Échantillon disponible, fiche préparée sous la responsabilité d'Othmane, à relire |
 | [3. Architecture et maquettes](3-maquette.md) | KABBAJ Othmane (préparation) | BARRA Mohammed (proposé) | Schéma et quatre écrans prêts pour relecture |
-| 4. Pipeline des tâches | KABBAJ Othmane consolide | BARRA Mohammed | Chaque membre ajoutera ses tâches |
+| [4. Planning et répartition des tâches](4-pipeline.md) | KABBAJ Othmane consolide | BARRA Mohammed (proposé) | 24 issues créées. Chaque membre précisera ses tâches avant la relecture. |
 
 Othmane assure seul le travail actuel, avec assistance IA. Le tableau propose une répartition pour la suite. Abderahmane et Mohammed pourront confirmer leurs tâches et signer leurs contributions et relectures une fois réalisées.
 
