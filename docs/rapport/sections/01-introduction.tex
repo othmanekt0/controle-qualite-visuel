@@ -1,0 +1,13 @@
+\section{Introduction}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Décider à partir d’une photo}
+Le contrôleur reçoit un lot de photographies de roues de pompe moulées. Il doit retrouver les pièces dont l’aspect justifie une inspection, puis expliquer ce qui a été effectivement examiné. Un total de défauts isolé est peu utile si le contrôleur ignore qu’une photo manque, qu’un fichier est corrompu ou que plusieurs lignes portent le même nom. La question de départ est donc double : quelle décision proposer pour chaque image, et quelle trace conserver pour le lot entier ?
+
+Les deux erreurs possibles ont des conséquences différentes. Une fausse alerte mobilise un contrôle supplémentaire. Un défaut manqué laisse une pièce potentiellement défectueuse poursuivre son parcours. Le cahier des charges donne ainsi la priorité au rappel des défauts, avec une seconde contrainte sur la précision des alertes pour éviter un tri inutilisable. Aucune mesure de temps gagné ou de coût d’usine n’a été réalisée.
+\subsection{Objectif et utilisateurs}
+L’objectif est de transformer un lot de photos en propositions de contrôle reproductibles, puis en un rapport confirmé. Le contrôleur dispose d’une clé pour soumettre et confirmer. Un lecteur autorisé peut reprendre un rapport existant et en télécharger le détail. La personne chargée du modèle dispose des métriques et des prédictions individuelles ayant justifié le choix de la version livrée.
+\subsection{Un cas qui traverse le rapport}
+Le lot de démonstration comporte une pièce étiquetée conforme, une pièce étiquetée défectueuse et un fichier illisible. Le résultat attendu est constitué de deux verdicts et d’une erreur. La personne qui confirme le rapport conserve cette réserve. Cet exemple permet d’observer simultanément la prédiction, le traitement d’une entrée insuffisante et la responsabilité de la confirmation.
+\subsection{Plan}
+Les sections suivantes relient les exigences au jeu de données, puis au classifieur et à l’agent. Après la livraison logicielle, nous examinons le protocole expérimental et les deux erreurs du test final. Les dernières sections traitent des risques, des contributions documentées et des conditions d’un essai sur site.
+\clearpage

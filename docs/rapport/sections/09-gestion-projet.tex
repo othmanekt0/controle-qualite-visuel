@@ -1,0 +1,21 @@
+\section{Gestion de projet}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Planning prévu et traces réelles}
+Le planning couvrait quatre semaines. Les jalons techniques de la version rendue sont consignés le 7 décembre 2026.
+\begin{table}[H]\centering\caption{Jalons du planning et preuves de réalisation}
+\begin{tabularx}{\linewidth}{lXX}\toprule Prévu & Jalon & Preuve ou écart\\\midrule
+S1 & Cadrage, échantillon et prototype. & Dossier et dix JPEG publiés. Relectures d’équipe à distinguer du contenu préparé.\\
+S2 & Agent, API et interfaces. & Prédiction V2, lot mixte, deux rôles et deux parcours navigateur.\\
+S3 & MVP, CI et Docker. & Image construite et exercice HTTP réussi dans Actions.\\
+S4 & Qualification, gel et oral. & Test indépendant, release v1.0.0 et documents d’oral ; passage devant le jury à venir.\\\bottomrule\end{tabularx}\end{table}
+\subsection{Contributions et responsabilités}
+Le journal attribue le pilotage actuel à Othmane. Le tableau rapporte les commits du tag logiciel, vérifiables avec \texttt{git shortlog -sn v1.0.0}.
+\begin{table}[H]\centering\caption{Attribution documentée au gel logiciel}
+\begin{tabularx}{\linewidth}{lXXr}\toprule Membre & Travail attesté / mission prévue & Rapport & Commits\\\midrule
+KABBAJ Othmane & Pilotage, intégration et validations. & Consolidation assistée par IA. &18/18\\
+NAHHAL Abderahmane & Données et évaluation prévues. & Relecture proposée. &0/18\\
+BARRA Mohammed & Interfaces et démonstration prévues. & Relecture proposée. &0/18\\\bottomrule\end{tabularx}\end{table}
+Les membres doivent encore valider leur ligne. La part des commits documentés ne mesure pas les efforts hors Git.
+\subsection{Difficultés rencontrées}
+Le suivi de deux copies locales et d’un registre MLflow propre à chaque clone rendait le numéro de run insuffisant pour identifier un modèle. Les poids ont été vérifiés par empreinte et les versions rechargées sur les mêmes données. Pour la livraison, l’essai hors dépôt a aussi vérifié que les poids et les fichiers web étaient présents dans le paquet installé.
+\clearpage

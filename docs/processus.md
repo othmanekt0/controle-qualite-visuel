@@ -15,7 +15,7 @@ Chaque étape sera expliquée, vérifiée puis soumise à la validation de l'uti
 | 9 | Agent | [Agent de lot, synthèse et confirmation](etape9-agent.md) · [Scénarios de vérification](scenarios-agent.md) |
 | 10 | Interfaces | [Web et Streamlit](etape10-interfaces.md), compteurs et graphiques, export CSV commun, client Java et essai de coupure de l’API |
 | 11 | Livraison | [GitHub Actions, Docker, distributions Python et installation hors dépôt](etape11-livraison.md) |
-| 12 | Rapport et soutenance | Modèle LaTeX, résultats mesurés, contributions et déclaration IA |
+| 12 | Rapport et soutenance | [Rapport au modèle du module](rapport/rapport-final.pdf), [diapositives](soutenance/soutenance.pdf) et [déroulé à trois](soutenance/README.md) |
 
 DVC, MLflow et les tests seront introduits progressivement dès les premiers essais. Le calendrier sera fixé après confirmation de la date officielle de remise.
 

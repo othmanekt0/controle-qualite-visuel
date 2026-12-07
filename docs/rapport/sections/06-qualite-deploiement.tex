@@ -1,0 +1,13 @@
+\section{Qualité logicielle et déploiement}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{De la prédiction au paquet installé}
+Les contrôles portent sur trois niveaux. Les tests unitaires vérifient notamment le seuil de promotion, le manifeste et la concordance des mesures publiées. Les tests d’intégration chargent les vrais poids dans l’API et utilisent une base temporaire pour suivre l’état du rapport. Enfin, un essai navigateur traverse les deux interfaces, télécharge le CSV et coupe le serveur pour vérifier le message d’indisponibilité.
+
+Pour la livraison, GitHub Actions exécute Ruff, un contrôle mypy du lanceur et 18 tests. La couverture combinée de l’API et de l’agent atteint 98\,\% dans le journal CI de livraison, au-dessus du seuil de 95\,\%. Cette mesure porte sur les lignes exécutées dans ces modules. Elle ne mesure ni l’exactitude du classifieur ni la couverture des interfaces. Le workflow du tag est disponible dans \href{https://github.com/othmanekt0/controle-qualite-visuel/actions/runs/47906533444}{l’exécution de livraison}.
+\subsection{Données et expériences}
+DVC décrit les dépendances entre préparation, référence, candidat et réentraînement. Le verrou contient les empreintes des entrées, du code et des sorties. Sur une copie neuve, le projet a récupéré l’archive Casting et les poids ImageNet depuis un stockage DVC situé hors du clone sur le même ordinateur. Le recalcul des étapes initiales a reproduit les six empreintes attendues. Cette expérience valide le chemin de reproduction local ; le stockage partagé entre machines doit être configuré séparément.
+
+MLflow conserve les runs V1 et V2, les effectifs d’apprentissage, les mesures, le verrou DVC, les scores individuels et les poids. Avant attribution de l’alias \texttt{champion}, les deux modèles ont été rechargés et leurs 193 scores de validation vérifiés. Au déploiement, le paquet contient une copie du champion qualifié et l’empreinte de référence.
+\subsection{Distribution}
+Hatchling construit l’archive source puis la roue à partir de celle-ci. Les deux distributions ont été installées hors dépôt sous Windows et Linux avec Python 3.11. Le même essai HTTP a exercé l’image Docker sur GitHub Actions : chargement de V2, lecture d’une image, brouillon, confirmation et export. L’image démarre sous un utilisateur dédié et écrit les rapports dans un volume. Les commandes reproductibles figurent en annexe ; les distributions et leurs SHA-256 sont publiés dans la \href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0}{release v1.0.0}.
+\clearpage

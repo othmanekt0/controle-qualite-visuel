@@ -1,0 +1,46 @@
+\clearpage
+\section{Installation et reproduction}
+La version rendue est publiée avec sa roue, son archive source et leurs empreintes SHA-256 \citep{release}. Exemple de démarrage depuis une machine avec Git et Docker, dans un terminal Bash :
+\begin{lstlisting}[language=bash]
+git clone --branch v1.0.0 https://github.com/othmanekt0/controle-qualite-visuel.git
+cd controle-qualite-visuel
+export CQ_CLE_CONTROLEUR="$(openssl rand -hex 32)"
+docker build -t controle-qualite-visuel:1.0.0 .
+docker run --rm -p 127.0.0.1:8012:8012 -e CQ_CLE_CONTROLEUR \
+  -v controle-rapports:/data controle-qualite-visuel:1.0.0
+\end{lstlisting}
+Ouvrir \url{http://127.0.0.1:8012/web/}, saisir la clé générée et utiliser les deux photos indiquées en figure~\ref{fig:lot} ou dans le guide de soutenance. Sur Windows, \texttt{docs/etape11-livraison.md} donne la procédure PowerShell, avec Python 3.11, sans Docker. Le parcours inclut le démarrage de Streamlit sur le port 8502. Pour les résultats publiés, voir \texttt{docs/resultats/} au tag ; les étapes 6 et 7 indiquent comment récupérer les entrées, reproduire DVC et reconstituer le registre MLflow.
+\section{Prompt de l’agent}
+L’appel local transmet un message utilisateur et un schéma JSON. Le message effectivement construit est le texte ci-dessous, suivi de la sérialisation JSON de \texttt{choix}. Aucun message système spécifique n’est ajouté par le code applicatif.
+\begin{quote}\small
+Rédige un bref rapport en français. Choisis une phrase autorisée pour le bilan et une pour la réserve.
+\end{quote}
+Le dictionnaire a deux clés obligatoires, \texttt{bilan} et \texttt{reserve}. Pour un lot de trois photos, une pièce conforme, une défectueuse et une erreur, les alternatives exactes sont :
+\begin{itemize}
+\item Bilan A : « Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. »
+\item Bilan B : « Sur ce lot de 3 photos, le décompte de V2 est le suivant : conformes (1), défectueuses (1). »
+\item Réserve A : « Fichiers à soumettre de nouveau : 1. » Réserve B : « Le contrôle reste incomplet. Fichiers en erreur : 1. »
+\end{itemize}
+Sans erreur, les deux réserves possibles sont « Toutes les photos ont pu être classées. » et « Aucun fichier en erreur. ». La réponse doit appartenir aux énumérations du schéma. La température vaut 0 et la génération est limitée à 180 jetons. Le détail exécutable figure dans \texttt{src/agent\_lots.py}.
+\clearpage
+\section{Extrait du test indépendant}
+Les dix lignes ci-dessous reprennent les deux erreurs et huit décisions correctes du CSV diffusé. Les scores sont arrondis à quatre décimales après la décision au seuil de 0,50. La sélection illustre les cas, sans servir à estimer une nouvelle performance.
+\begin{table}[H]\centering\caption{Étiquette attendue et classe obtenue sur dix fichiers réels}
+\begin{tabular}{l ll r}\toprule Fichier & Attendu & Obtenu & Score\\\midrule
+cast\_def\_0\_1112.jpeg & défectueuse & conforme & 0,0020 \\
+cast\_ok\_0\_8723.jpeg & conforme & défectueuse & 0,9576 \\
+cast\_def\_0\_1087.jpeg & défectueuse & défectueuse & 0,9948 \\
+cast\_def\_0\_1091.jpeg & défectueuse & défectueuse & 0,9947 \\
+cast\_def\_0\_1115.jpeg & défectueuse & défectueuse & 0,9985 \\
+cast\_def\_0\_1155.jpeg & défectueuse & défectueuse & 0,9867 \\
+cast\_ok\_0\_1290.jpeg & conforme & conforme & 0,0001 \\
+cast\_ok\_0\_1392.jpeg & conforme & conforme & 0,0012 \\
+cast\_ok\_0\_1568.jpeg & conforme & conforme & 0,0018 \\
+cast\_ok\_0\_1588.jpeg & conforme & conforme & 0,0005 \\
+\bottomrule\end{tabular}\end{table}
+\section{Déclaration d’utilisation d’outils d’IA générative}
+\begin{table}[H]\centering\caption{Outils et vérifications}
+\begin{tabularx}{\linewidth}{lXX}\toprule Outil & Usage & Vérification\\\midrule
+Codex & Assistance au développement, aux tests, à la documentation, à la rédaction LaTeX et à la préparation de l’oral sous le pilotage d’Othmane. & Exécutions locales et CI, comparaison avec les JSON et CSV versionnés, compilation et relecture visuelle des PDF.\\
+Qwen3 1.7B via Ollama & Choix de formulations pour le résumé des lots à partir de compteurs calculés. & Validation stricte des phrases, essai sur lot mixte et test du mécanisme de secours.\\\bottomrule\end{tabularx}\end{table}
+Les résultats de classification sont issus du modèle V2 exécuté sur les images et des étiquettes du manifeste. Les rôles d’oral proposés dans le dossier de soutenance correspondent à une organisation de présentation, distincte des contributions techniques attestées.

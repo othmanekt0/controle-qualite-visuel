@@ -1,0 +1,16 @@
+\section{Sécurité, risques et éthique}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\begin{table}[H]\centering\caption{Risques observables et contrôles de la version livrée}
+\begin{tabularx}{\linewidth}{XXX}\toprule Risque & Contrôle & Preuve ou limite\\\midrule
+Fichier illisible ou trop grand & Vérifier MIME, format décodé, taille et nombre de pixels. & Erreurs 413, 415 ou 422. Un lot mixte conserve les lignes refusées.\\
+Action sans droit & Clés distinctes pour lecture et contrôle ; confirmation explicite. & Tests 401 et 403 et confirmation répétée.\\
+Résumé inventé & Autoriser seulement des phrases compatibles avec les compteurs. & Texte de secours testé sur réponse incohérente et panne du rédacteur.\\
+Confirmer un document incomplet & Conserver les réserves et horodater en UTC. & L’essai du lot confirme un rapport qui signale encore un fichier en erreur.\\
+Défaut manqué & Mesurer le rappel sur un test séparé ; exposer les erreurs. & Un défaut échappe à V2 ; la confirmation du document ne résout pas ce risque.\\\bottomrule\end{tabularx}\end{table}
+\subsection{Données et garde-fous}
+Les secrets sont fournis par variables d’environnement. La clé ne figure pas dans les exemples de réponse. L’API limite les lots à 20 fichiers et 40 Mio cumulés, et chaque image à 10 Mio et 16 millions de pixels. Les origines web peuvent être explicitement autorisées. L’agent envoie au serveur de langage local les seules propositions textuelles dérivées des compteurs.
+
+La base conserve l’identifiant du lot, les noms de fichiers, les scores et l’état de confirmation. Un nom de fichier peut révéler un opérateur ou un numéro d’affaire ; un déploiement d’atelier devra préciser les personnes habilitées, la durée de conservation et la sauvegarde de la base. Les clés par rôle et l’horodatage ne constituent pas une signature nominative. La licence des images limite leur réutilisation au cadre autorisé.
+\subsection{Usage approprié}
+Une photo de face renseigne l’apparence de la pièce. Elle ne donne aucune mesure mécanique et ne détecte pas les défauts cachés. Avant un usage industriel, la décision de libérer une pièce exige une procédure métier, des données de la ligne concernée et une validation humaine adaptée.
+\clearpage

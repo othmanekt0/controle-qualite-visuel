@@ -1,0 +1,13 @@
+\section{Conclusion et perspectives}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Bilan}
+Le projet livre un parcours complet, depuis des photos étiquetées et versionnées jusqu’à un rapport de lot confirmé et exportable. La comparaison avec une référence simple donne une interprétation au choix de MobileNetV3. Les 194 photos d’enrichissement améliorent une décision de validation, suffisamment pour appliquer la règle de promotion fixée. L’évaluation finale retrouve 115 défauts sur 116 et laisse apparaître un défaut manqué, en plus d’une fausse alerte.
+
+La décision métier reste distincte du résultat numérique. L’agent rend les refus visibles, reprend uniquement les compteurs de l’outil de classification et attend l’action du contrôleur. Le document confirmé reste fidèle au lot traité. La distribution et le test en conteneur permettent de reproduire ce parcours en dehors de l’environnement de développement.
+\subsection{Trois priorités}
+\begin{enumerate}
+\item \textbf{Évaluer la transférabilité.} Collecter un lot prospectif sur une ligne différente avec des identifiants de pièce et de série. Geler le protocole avant lecture des étiquettes et publier à nouveau rappel, précision et erreurs individuelles.
+\item \textbf{Éprouver une règle de revue humaine.} Faire annoter des cas manqués et des fausses alertes. Régler la règle sur une validation dédiée, puis mesurer simultanément couverture automatique et défauts manqués sur un nouveau test.
+\item \textbf{Mesurer le coût d’exploitation.} Chronométrer l’analyse de lots concurrents sur le matériel cible, mesurer la file d’attente et établir avec le responsable qualité le délai acceptable. Un passage à plusieurs instances nécessitera une stratégie de persistance et d’authentification adaptée.
+\end{enumerate}
+Le passage en atelier dépend de ces mesures et de l’accord du responsable qualité sur les conséquences d’une décision erronée.

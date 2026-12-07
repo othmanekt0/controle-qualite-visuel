@@ -1,0 +1,16 @@
+\section{Cahier des charges}
+\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\subsection{Fonctionnalités prévues et livrées}
+Le dossier de lancement proposait quatre fonctionnalités. Le tableau distingue les comportements démontrables sur la version 1.0.0 et les éléments encore ouverts.
+\begin{table}[H]\centering\caption{Périmètre du MVP à la livraison}
+\begin{tabularx}{\linewidth}{lXX}\toprule & Besoin du contrôleur & Résultat observable\\\midrule
+F1 & Examiner une photo et obtenir un score. & JPEG et PNG acceptés. V2 renvoie la version, le score et le verdict binaire au seuil de 0,50.\\
+F2 & Analyser et restituer un lot. & Jusqu’à 20 fichiers et 40 Mio cumulés. Tableau ordonné, compteurs, graphique et CSV commun aux interfaces.\\
+F3 & Préparer un rapport avec validation humaine. & Brouillon chiffré, question de confirmation, consultation et conservation de l’horodatage en SQLite.\\
+F4 & Qualifier les versions du modèle. & Comparaison appariée, tests automatisés, registre MLflow et évaluation finale du champion.\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{Exigence du trinôme}
+Le composant supplémentaire est la qualification automatisée. Il vérifie les partitions, recharge les poids sauvegardés et recalcule les scores. La décision de promotion utilise la validation ; un jeu indépendant est ouvert après le choix de V2. Le détail par photo permet au jury de recalculer les indicateurs à partir du CSV.
+\subsection{Écarts avec le cadrage}
+La maquette prévoyait une troisième réponse « à vérifier » pour les scores ambigus. Seul le mode binaire a été qualifié. Les fichiers illisibles sont signalés séparément et ne constituent pas une abstention du modèle. La confirmation porte sur le rapport entier. La revue individuelle des pièces et l’écran dédié à la comparaison des versions restent des perspectives ; les preuves de qualification sont accessibles dans MLflow et le dépôt. L’application ne localise pas le défaut sur la pièce.
+\clearpage

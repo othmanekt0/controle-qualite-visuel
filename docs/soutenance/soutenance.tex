@@ -1,0 +1,87 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,booktabs}
+\definecolor{foret}{HTML}{154F48}
+\definecolor{ambre}{HTML}{974517}
+\setbeamercolor{structure}{fg=foret}
+\setbeamercolor{frametitle}{fg=foret}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hspace{6mm}\scriptsize Contrôle qualité visuel \hfill \insertframenumber\hspace{6mm}\vspace{3mm}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\graphicspath{{../rapport/figures/}}
+\begin{document}
+\begin{frame}
+\begin{columns}[c]\column{.54\textwidth}
+{\Large\color{foret}Inspection de pièces moulées}\par\smallskip
+{\huge\bfseries Du cliché au rapport de contrôle}\par\bigskip
+KABBAJ Othmane\\ NAHHAL Abderahmane\\ BARRA Mohammed\par\medskip
+{\small Projet 22 · Version 1.0.0}
+\column{.42\textwidth}\includegraphics[width=\linewidth]{defectueuse.jpeg}\\[-1pt]
+{\tiny Original Casting · R. Dabhi · CC BY-NC-ND 4.0}
+\end{columns}
+\end{frame}
+\begin{frame}{Une décision par photo, une confirmation par lot}
+\begin{columns}[T]\column{.47\textwidth}
+\textbf{Le contrôleur doit savoir}\par\medskip
+Quelle pièce attire l’attention ?\\[4mm]
+Quel fichier a échoué au contrôle ?\\[4mm]
+Qui peut confirmer la conservation du rapport ?
+\column{.47\textwidth}
+\textbf{Démonstration en direct}\par\medskip
+Envoyer deux JPEG et un fichier illisible. Lire les scores et la réserve. Confirmer le rapport, puis ouvrir son CSV.
+\end{columns}
+\vfill{\small Le score de défaut est comparé au seuil de 0,50.}
+\end{frame}
+\begin{frame}{Le rapport conserve la ligne illisible}
+\centering\includegraphics[width=.96\linewidth,height=.78\textheight,keepaspectratio]{lot-confirme.png}
+\end{frame}
+\begin{frame}{1\,300 photos, cinq usages distincts}
+\begin{columns}[c]\column{.45\textwidth}
+\begin{tabular}{lr}\toprule Usage & Photos\\\midrule Apprentissage &710\\ Enrichissement &194\\ Validation &193\\ Test final &193\\ Démonstration &10\\\bottomrule\end{tabular}
+\column{.49\textwidth}
+\textbf{Protéger le test}\par\smallskip
+Les vues proches restent dans la même partition. Les 10 photos publiques servent à la démonstration.\par\medskip
+\textbf{Limite}\par\smallskip
+La base ne garantit pas l’identité physique de chaque pièce.
+\end{columns}
+\end{frame}
+\begin{frame}{Pourquoi retenir V2 ?}
+\large Même seuil et mêmes 193 photos de validation.\par\medskip
+\centering
+\begin{tabular}{lrrr}\toprule & Défauts manqués & Fausses alertes & F1 macro\\\midrule
+Référence &10&12&0,881\\ V1 · 710 photos &1&3&0,978\\
+\textbf{V2 · 904 photos} &\textbf{0}&\textbf{3}&\textbf{0,984}\\\bottomrule\end{tabular}
+\par\bigskip\raggedright\normalsize L’extracteur reste figé. Les 194 photos ajoutées à l’apprentissage corrigent une seule décision de validation.
+\end{frame}
+\begin{frame}{Test final : 115 défauts détectés sur 116}
+\begin{columns}[c]\column{.52\textwidth}
+\begin{tabular}{lrr}\toprule & \multicolumn{2}{c}{Prédiction}\\
+Réalité & Conforme & Défaut\\\midrule Conforme &76&1\\ Défaut &1&115\\\bottomrule\end{tabular}
+\par\medskip Rappel et précision des alertes : \textbf{99,14\,\%}.\\ Exactitude : 191/193.
+\column{.43\textwidth}
+{\color{ambre}\textbf{Deux erreurs à expliquer}}\par\medskip
+0,0020 : une pièce défectueuse est acceptée.\par\smallskip
+0,9576 : une pièce conforme est signalée.\par\smallskip
+Les deux scores sont éloignés de 0,50.
+\end{columns}
+\end{frame}
+\begin{frame}{De la prédiction à la preuve de livraison}
+\begin{description}
+\item[FastAPI et V2] Le serveur vérifie l’empreinte des poids, puis traite chaque photo sur CPU.
+\item[Agent et SQLite] Qwen choisit une formulation autorisée. Seule une requête explicite du contrôleur confirme le rapport.
+\item[DVC et MLflow] Le manifeste et les versions du modèle relient chaque mesure aux données et aux poids.
+\item[Release 1.0.0] GitHub Actions teste la roue, la distribution source et le parcours HTTP dans Docker.
+\end{description}
+\end{frame}
+\begin{frame}{Ce qui reste à prouver sur une ligne réelle}
+\begin{enumerate}
+\item Mesurer le rappel et les fausses alertes sur une nouvelle série de fabrication.
+\item Faire annoter les erreurs et qualifier une règle de revue humaine sur un lot indépendant.
+\item Mesurer le débit et la latence lorsque plusieurs opérateurs envoient leurs lots.
+\end{enumerate}
+\vfill\small\href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0}{Release v1.0.0 et distributions vérifiées}\hfill Questions du jury
+\end{frame}
+\end{document}
