@@ -11,3 +11,6 @@
 *.joblib binary
 *.pt binary
 *.onnx binary
+requirements*.txt text eol=lf
+*.dvc text eol=lf
+dvc.lock text eol=lf

@@ -1,0 +1,138 @@
+schema: '2.0'
+stages:
+  partitions:
+    cmd: python -m src.donnees
+    deps:
+    - path: data/raw/casting.zip
+      hash: md5
+      md5: f093b0e5ac54acf94ffec7c8bf1b9ff9
+      size: 104965698
+    - path: data/sample/def_front
+      hash: md5
+      md5: 2550fc56a1ccec4c736f95ef6fc61c60.dir
+      size: 125557
+      nfiles: 5
+    - path: data/sample/ok_front
+      hash: md5
+      md5: 6462d1393472c50fc0c26eae25d6cd1b.dir
+      size: 118934
+      nfiles: 5
+    - path: requirements.txt
+      hash: md5
+      md5: 31d7d0a68b1c600407b5f4f1cb209f4c
+      size: 62
+    - path: src/donnees.py
+      hash: md5
+      md5: 64dd83a18bcdaafd646cd131c45e7809
+      size: 4987
+    outs:
+    - path: data/partitions/reference-v1.csv
+      hash: md5
+      md5: 8b8496631a349627f43fbe4e7079a424
+      size: 161570
+  reference:
+    cmd: python -m src.entrainer_reference --regularisation-inverse 1.0
+    deps:
+    - path: data/partitions/reference-v1.csv
+      hash: md5
+      md5: 8b8496631a349627f43fbe4e7079a424
+      size: 161570
+    - path: data/raw/casting.zip
+      hash: md5
+      md5: f093b0e5ac54acf94ffec7c8bf1b9ff9
+      size: 104965698
+    - path: requirements.txt
+      hash: md5
+      md5: 31d7d0a68b1c600407b5f4f1cb209f4c
+      size: 62
+    - path: src/donnees.py
+      hash: md5
+      md5: 64dd83a18bcdaafd646cd131c45e7809
+      size: 4987
+    - path: src/entrainer_reference.py
+      hash: md5
+      md5: d3998b4265ce50f0e3e7d57002927bb0
+      size: 4051
+    - path: src/reference.py
+      hash: md5
+      md5: 0ed01a475b4a40e15da64442f4e6e4fb
+      size: 1811
+    params:
+      params.yaml:
+        reference.regularisation_inverse: 1.0
+    outs:
+    - path: docs/resultats/reference-v1.json
+      hash: md5
+      md5: 84bd0abee96425adaa6edcf52bdbc787
+      size: 546
+    - path: models/reference-v1.json
+      hash: md5
+      md5: 8840d0ca027c22341d3851b3a2e40d3f
+      size: 14550
+  candidat:
+    cmd: python -m src.comparer_candidat --regularisation-inverse 1.0
+    deps:
+    - path: data/partitions/reference-v1.csv
+      hash: md5
+      md5: 8b8496631a349627f43fbe4e7079a424
+      size: 161570
+    - path: data/raw/casting.zip
+      hash: md5
+      md5: f093b0e5ac54acf94ffec7c8bf1b9ff9
+      size: 104965698
+    - path: docs/resultats/reference-v1.json
+      hash: md5
+      md5: 84bd0abee96425adaa6edcf52bdbc787
+      size: 546
+    - path: models/mobilenet_v3_small-047dcff4.pth
+      hash: md5
+      md5: b365d48d1c34e5e38253ec83f9999426
+      size: 10306551
+    - path: models/reference-v1.json
+      hash: md5
+      md5: 8840d0ca027c22341d3851b3a2e40d3f
+      size: 14550
+    - path: requirements-candidat.txt
+      hash: md5
+      md5: 95274c2a384f910d691449c5b4405369
+      size: 116
+    - path: requirements.txt
+      hash: md5
+      md5: 31d7d0a68b1c600407b5f4f1cb209f4c
+      size: 62
+    - path: src/candidat.py
+      hash: md5
+      md5: e396abf423ba7674bec70cf0bfc6ff4e
+      size: 1871
+    - path: src/comparer_candidat.py
+      hash: md5
+      md5: 90fc267235149ee7d7e82291c100f342
+      size: 5800
+    - path: src/donnees.py
+      hash: md5
+      md5: 64dd83a18bcdaafd646cd131c45e7809
+      size: 4987
+    - path: src/entrainer_reference.py
+      hash: md5
+      md5: d3998b4265ce50f0e3e7d57002927bb0
+      size: 4051
+    - path: src/reference.py
+      hash: md5
+      md5: 0ed01a475b4a40e15da64442f4e6e4fb
+      size: 1811
+    params:
+      params.yaml:
+        candidat.regularisation_inverse: 1.0
+    outs:
+    - path: docs/resultats/comparaison-v1.json
+      hash: md5
+      md5: e14d2c1e8175e4a967dcaaf47564abcf
+      size: 956
+    - path: docs/resultats/validation-appariee.csv
+      hash: md5
+      md5: be16a6e27f18863580cc7c14c8ccdaec
+      size: 15541
+    - path: models/candidat-v1.pt
+      hash: md5
+      md5: b91958dcf63c49502a2d2523e4727258
+      size: 3843129

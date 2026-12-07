@@ -1,5 +1,6 @@
 """Ajuster la référence sur l'apprentissage initial puis mesurer sur validation."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -38,7 +39,7 @@ def ecrire_json(path, objet):
     path.write_bytes((json.dumps(objet, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode())
 
 
-def main():
+def main(regularisation_inverse=1.0):
     verifier_archive()
     if hashlib.sha256(MANIFESTE.read_bytes()).hexdigest() != MANIFESTE_SHA:
         raise ValueError("Le manifeste a changé. Vérifier les partitions avant entraînement.")
@@ -48,7 +49,7 @@ def main():
         x_train, y_train = charger(archive, lignes, "apprentissage")
         x_val, y_val = charger(archive, lignes, "validation")
     normalisation = StandardScaler().fit(x_train)
-    clf = LogisticRegression(C=1, solver="liblinear", max_iter=1000, random_state=SEED)
+    clf = LogisticRegression(C=regularisation_inverse, solver="liblinear", max_iter=1000, random_state=SEED)
     clf.fit(normalisation.transform(x_train), y_train)
     scores = clf.predict_proba(normalisation.transform(x_val))[:, 1]
     seuil = 0.5
@@ -78,4 +79,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--regularisation-inverse", type=float, default=1.0)
+    main(parser.parse_args().regularisation_inverse)

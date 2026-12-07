@@ -6,7 +6,7 @@ L'application aidera un contrôleur à examiner les photos d'un type de pièce i
 
 ## Avancement
 
-Les partitions des 1 300 photos sont figées. La première référence CPU est entraînée et disponible pour classer une photo en ligne de commande.
+Les partitions des 1 300 photos sont figées. DVC enchaîne leur préparation, l’entraînement de la référence et la comparaison avec le candidat MobileNetV3 sur les mêmes 193 photos de validation.
 
 | Document | Contenu |
 | --- | --- |
@@ -14,6 +14,7 @@ Les partitions des 1 300 photos sont figées. La première référence CPU est e
 | [Inspection des images](docs/inventaire-images.md) | Acquisition, environnement, licence et résultats reproductibles |
 | [Préparation et modèle de référence](docs/etape4-reference.md) | Tester une photo, reproduire l’entraînement et interpréter la validation |
 | [Candidat MobileNetV3 et comparaison](docs/etape5-candidat.md) | Essayer le candidat et comparer les deux modèles sur les mêmes photos |
+| [Reproduction avec DVC](docs/etape6-dvc.md) | Récupérer les entrées versionnées, recalculer le pipeline et vérifier les empreintes |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
