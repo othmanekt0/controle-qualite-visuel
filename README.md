@@ -1,12 +1,12 @@
 # Agent de contrôle qualité visuel
 
-Projet 22 du catalogue du module, niveau avancé.
+Projet 22 du catalogue du module, niveau avancé. Le trinôme réunit **KABBAJ Othmane**, **NAHHAL Abderahmane** et **BARRA Mohammed**.
 
 L'application aidera un contrôleur à examiner les photos d'un type de pièce industrielle. Elle proposera un verdict conforme, défectueux ou à vérifier, puis préparera un rapport de lot soumis à validation humaine.
 
 ## Avancement
 
-Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Casting ont été décodées et inventoriées. Othmane assure actuellement la préparation avec assistance IA.
+Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Casting ont été décodées et inventoriées.
 
 | Document | Contenu |
 | --- | --- |
@@ -16,7 +16,7 @@ Le cadrage est publié. À l'étape 2, les 1 300 photos originales du jeu Castin
 | [Processus](docs/processus.md) | Étapes du cours et preuves à publier |
 | [Journal](docs/journal.md) | Travail réalisé et décisions |
 
-## Équipe proposée
+## Organisation du trinôme
 
 | Membre | GitHub | Responsabilité proposée |
 | --- | --- | --- |
