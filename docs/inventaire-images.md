@@ -1,6 +1,8 @@
 # Inspection du jeu Casting
 
-KABBAJ Othmane pilote cette préparation avec assistance IA. Ce relevé technique sert de base à la fiche de données du dossier de lancement.
+**Trinôme** — KABBAJ Othmane, NAHHAL Abderahmane et BARRA Mohammed.
+
+KABBAJ Othmane pilote cette préparation. Ce relevé technique sert de base à la fiche de données du dossier de lancement.
 
 ## Provenance et périmètre
 

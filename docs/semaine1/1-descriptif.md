@@ -1,6 +1,8 @@
 # Descriptif du contrôle qualité visuel
 
-Projet 22, niveau avancé. Cadrage initial du 7 décembre 2026, préparé avec assistance IA à la demande de KABBAJ Othmane. Responsable proposé, KABBAJ Othmane. Relecteur proposé, NAHHAL Abderahmane. Validation et relecture en attente.
+**Trinôme** — KABBAJ Othmane, NAHHAL Abderahmane et BARRA Mohammed.
+
+Projet 22, niveau avancé. Cadrage initial du 7 décembre 2026. Responsable proposé, KABBAJ Othmane. Relecteur proposé, NAHHAL Abderahmane. Validation et relecture en attente.
 
 ## Problème métier
 

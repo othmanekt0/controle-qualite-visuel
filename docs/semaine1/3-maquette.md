@@ -1,6 +1,8 @@
 # Architecture et maquettes du contrôle qualité visuel
 
-Préparé pour le dossier de lancement sous la responsabilité de KABBAJ Othmane avec assistance IA. Relecture proposée à BARRA Mohammed.
+**Trinôme** — KABBAJ Othmane, NAHHAL Abderahmane et BARRA Mohammed.
+
+Préparé pour le dossier de lancement sous la responsabilité de KABBAJ Othmane. Relecture proposée à BARRA Mohammed.
 
 ## Architecture prévue
 

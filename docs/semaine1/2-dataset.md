@@ -1,6 +1,8 @@
 # Jeu de données et échantillon
 
-Préparation sous la responsabilité de KABBAJ Othmane avec assistance IA. Relecteur proposé : BARRA Mohammed. Relecture en attente.
+**Trinôme** — KABBAJ Othmane, NAHHAL Abderahmane et BARRA Mohammed.
+
+Préparation sous la responsabilité de KABBAJ Othmane. Relecteur proposé : BARRA Mohammed. Relecture en attente.
 
 ## Ce que contient une observation
 
