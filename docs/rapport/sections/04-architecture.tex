@@ -1,5 +1,5 @@
 \section{Architecture}
-\redacteur{KABBAJ Othmane, avec assistance de Codex}
+\redacteur{KABBAJ Othmane}
 \insererfigure{architecture.png}{0.94}{Architecture du dossier de lancement. La chaîne livrée est précisée ci-dessous.}{fig:architecture}
 \subsection{Parcours d’une requête}
 Le navigateur ou Streamlit envoie les fichiers à FastAPI avec une clé de contrôleur. Pour chaque entrée valide, le service vérifie le format, décode l’image et applique V2. Il associe au numéro d’entrée le score et le verdict. Un fichier refusé conserve une ligne portant le motif de l’erreur. L’orchestrateur additionne les résultats par catégorie et prépare la synthèse. La réponse immédiate contient le brouillon et son identifiant.
