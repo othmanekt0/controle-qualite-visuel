@@ -19,7 +19,7 @@ V2 est réentraîné sur 904 photos, dont 194 d’enrichissement, puis retenu su
 
 ## 2. Écarts, blocages et validation du jalon
 
-La procédure Docker vérifiée utilise une construction puis un lancement. La recette en une commande sur machine vierge reste à démontrer. Le mode qualifié est binaire, avec un traitement distinct des fichiers invalides. L’approbation de cet écart de cadrage, le direct conteneurisé en soutenance et la remise à 48 h restent à confirmer.
+La recette depuis un clone neuf sous Docker Desktop a réussi au commit cac7bd6, sans fichier .env ni environnement Python dans le clone. La commande docker compose up --build --wait a attendu le statut healthy. La recette HTTP a vérifié V2, le Web, l'analyse, la confirmation et le CSV. Le mode qualifié est binaire, avec un traitement distinct des fichiers invalides. L’approbation de cet écart de cadrage, le direct conteneurisé en soutenance et la remise à 48 h restent à confirmer.
 
 ## 3. Contribution par membre
 
