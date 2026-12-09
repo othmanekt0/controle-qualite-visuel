@@ -59,3 +59,9 @@ flowchart LR
 ```
 
 L'inspection utilise Python 3.11 et Pillow. Les dépendances nécessaires à cette étape figurent dans `requirements.txt`.
+
+## Fiches de suivi
+
+- [L1 — Cadrage](docs/suivi/Fiche-L1.md)
+- [L2 — MVP mesuré](docs/suivi/Fiche-L2.md)
+- [L3 — Livraison et évaluation](docs/suivi/Fiche-L3.md)
