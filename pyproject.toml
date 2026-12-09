@@ -33,7 +33,7 @@ packages = ["controle_qualite_visuel"]
 include = ["/api/*.py", "/controle_qualite_visuel/*.py", "/src/*.py", "/ui/*.py", "/ui/web",
            "/data/sample", "/data/partitions", "/data/raw/*.dvc", "/models/*.dvc",
            "/docs", "/scripts/*.py", "/tests/*.py", "/examples/*.java",
-           "/requirements*.txt", "/README.md", "/Dockerfile", "/.dockerignore",
+           "/requirements*.txt", "/README.md", "/Dockerfile", "/compose.yaml", "/.dockerignore",
            "/.github/workflows", "/dvc.yaml", "/dvc.lock", "/params.yaml", "/pyproject.toml"]
 
 [tool.hatch.build.targets.sdist.force-include]

@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${CQ_PORT:-8012}:8012"
+    environment:
+      CQ_CLE_CONTROLEUR: "${CQ_CLE_CONTROLEUR:-controle-local-demo}"
+      CQ_OLLAMA_MODELE: ""
+    volumes:
+      - rapports:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8012/web/', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  rapports:

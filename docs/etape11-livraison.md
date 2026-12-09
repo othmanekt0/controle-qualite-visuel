@@ -22,15 +22,17 @@ Ouvrir [l’interface web locale](http://127.0.0.1:8012/web/) et coller la clé 
 
 L’archive `controle_qualite_visuel-1.0.0.tar.gz` permet aussi l’installation avec `pip install` à la place de la roue. Elle contient la documentation, les tests, un échantillon pédagogique crédité et les fichiers nécessaires à la reconstruction. Pour refaire les distributions, extraire l’archive, ouvrir un terminal dans le dossier contenant `pyproject.toml`, installer `build` puis lancer `python -m build`. Le répertoire `dist` recevra l’archive et la roue reconstruite à partir de celle-ci.
 
-## Docker
+## Docker Compose
 
-Dans le dépôt ou dans l’archive extraite, définir `CQ_CLE_CONTROLEUR` comme ci-dessus, puis lancer les commandes suivantes. Le volume nommé conserve les rapports entre deux conteneurs.
+À la racine d’un clone du dépôt, avec Docker et Compose v2, lancer cette commande.
 
 ```powershell
-docker build -t controle-qualite-visuel:1.0.0 .
-docker run --rm -p 127.0.0.1:8012:8012 -e CQ_CLE_CONTROLEUR -v controle-rapports:/data controle-qualite-visuel:1.0.0
+docker compose up --build --wait
 ```
 
+Compose construit l’image, démarre FastAPI et attend le contrôle de santé. Ouvrir http://127.0.0.1:8012/web/ et saisir la clé locale de démonstration `controle-local-demo`. Le port est limité à la boucle locale. Les variables `CQ_PORT` et `CQ_CLE_CONTROLEUR` permettent de modifier le port et la clé avant le lancement. Le résumé utilise le gabarit intégré.
+
+Arrêter avec `docker compose down`. Le volume nommé conserve les rapports SQLite.
 ## Vérification de livraison
 
 GitHub Actions exécute Ruff, un contrôle mypy du lanceur et la suite fonctionnelle avec un seuil de couverture de 95 % pour l’API et l’agent. Le workflow construit d’abord l’archive source, puis la roue. Il installe chaque distribution dans un environnement distinct hors du dépôt, démarre l’API et exerce V2 en HTTP sur un JPEG du jeu de démonstration. L’essai vérifie aussi l’interface web, la confirmation et le CSV. Un deuxième job construit et démarre l’image Docker puis exécute le même parcours HTTP. Pour un tag de version, le job de publication attend la réussite des deux jobs et joint les distributions vérifiées et leurs empreintes.

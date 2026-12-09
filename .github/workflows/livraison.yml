@@ -63,13 +63,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Construire et démarrer l’image
-        run: |
-          docker build -t controle-qualite:ci .
-          docker run -d --name controle-ci -p 127.0.0.1:8012:8012 -e CQ_CLE_CONTROLEUR -e CQ_OLLAMA_MODELE= controle-qualite:ci
+        run: docker compose up --build --wait
       - name: Tester l’image en HTTP
         run: python3 scripts/verifier_livraison.py http://127.0.0.1:8012 data/sample/def_front/cast_def_0_238.jpeg
       - if: failure()
-        run: docker logs controle-ci
+        run: docker compose logs
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [distributions, docker]
