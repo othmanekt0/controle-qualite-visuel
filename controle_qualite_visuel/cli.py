@@ -5,7 +5,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description="Contrôle qualité visuel V2")
-    parser.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 1.0.1")
     parser.add_argument("service", choices=("api", "streamlit"))
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int)
