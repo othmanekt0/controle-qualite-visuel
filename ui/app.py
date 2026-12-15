@@ -40,8 +40,11 @@ st.set_page_config(page_title="Inspection de lot", layout="wide")
 st.title("Inspection de lot")
 with st.sidebar:
     st.header("Accès au contrôle")
-    cle = st.text_input("Clé API", type="password", on_change=oublier_lot)
-    identifiant = st.text_input("Identifiant du lot")
+    cle = st.text_input("Clé API", type="password", on_change=oublier_lot,
+                        help="Collez votre clé, puis appuyez sur Entrée.")
+    cle = cle.strip()
+    st.caption("Pour analyser de nouvelles photos, seule la clé API est nécessaire.")
+    identifiant = st.text_input("Identifiant du lot", help="Facultatif. Sert à retrouver un rapport existant.")
     ouvrir = st.button("Ouvrir le rapport", disabled=not (cle and identifiant.strip()))
 
 if ouvrir:
@@ -52,11 +55,15 @@ if ouvrir:
 
 photos = st.file_uploader("Sélectionner les photos", type=["jpg", "jpeg", "png"], accept_multiple_files=True,
                           help="20 fichiers maximum, 10 Mio par photo et 40 Mio par lot.")
-if st.button("Analyser le lot", type="primary", disabled=not (cle and photos)):
-    oublier_lot()
-    if len(photos) > 20 or sum(p.size for p in photos) > 40 * 1024 * 1024:
+if st.button("Analyser le lot", type="primary"):
+    if not cle:
+        st.warning("Saisissez la clé API dans Accès au contrôle, puis appuyez sur Entrée.")
+    elif not photos:
+        st.warning("Sélectionnez au moins une photo.")
+    elif len(photos) > 20 or sum(p.size for p in photos) > 40 * 1024 * 1024:
         st.error("Lot trop volumineux.")
     else:
+        oublier_lot()
         with st.spinner("Analyse du lot…"):
             reponse = appeler("POST", files=[("photos", (p.name, p.getvalue(), p.type)) for p in photos])
         if reponse is not None:

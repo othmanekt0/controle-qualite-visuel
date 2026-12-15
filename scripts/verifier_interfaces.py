@@ -42,16 +42,26 @@ def service(stack, env, module, arguments, adresse):
 
 def verifier(page, adresse, web, cle, dossier):
     page.goto(adresse)
-    page.get_by_label("Clé API", exact=True).fill(cle)
+    champ_cle = page.get_by_label("Clé API", exact=True)
+    analyser = page.get_by_role("button", name="Analyser le lot")
     if not web:
-        page.get_by_label("Clé API", exact=True).press("Enter")
+        analyser.click()
+        expect(page.get_by_text("Saisissez la clé API", exact=False)).to_be_visible()
+        champ_cle.press_sequentially(cle)
+        champ_cle.press("Enter")
+        analyser.click()
+        expect(page.get_by_text("Sélectionnez au moins une photo.")).to_be_visible()
+    else:
+        champ_cle.fill(cle)
     fichiers = []
     for nom in ["ok_front/cast_ok_0_1450.jpeg", "def_front/cast_def_0_238.jpeg"]:
         path = Path("data/sample") / nom
         fichiers.append({"name": path.name, "mimeType": "image/jpeg", "buffer": path.read_bytes()})
     fichiers.append({"name": "illisible.jpeg", "mimeType": "image/jpeg", "buffer": b"illisible"})
     page.locator('input[type="file"]').set_input_files(fichiers)
-    page.get_by_role("button", name="Analyser le lot").click()
+    if not web:
+        expect(page.get_by_role("button", name="Remove illisible.jpeg")).to_be_visible()
+    analyser.click()
     confirmer = page.get_by_role("button", name="Confirmer le rapport")
     expect(confirmer).to_be_visible(timeout=60000)
     expect(page.get_by_text("Brouillon", exact=False).first).to_be_visible()
