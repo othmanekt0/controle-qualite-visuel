@@ -1,0 +1,4 @@
+﻿lot;etat;confirme_le;version;seuil;numero;nom;verdict;score_defaut;erreur
+6b76eacb-e47b-487f-b3e7-5f7ec489d638;confirme;2026-12-15T15:29:22.894706+00:00;candidat-v2;0.5;1;cast_ok_0_1450.jpeg;conforme;0.0016348728984621366;
+6b76eacb-e47b-487f-b3e7-5f7ec489d638;confirme;2026-12-15T15:29:22.894706+00:00;candidat-v2;0.5;2;cast_def_0_238.jpeg;defectueuse;0.9969347838365922;
+6b76eacb-e47b-487f-b3e7-5f7ec489d638;confirme;2026-12-15T15:29:22.894706+00:00;candidat-v2;0.5;3;illisible.jpeg;;;IMAGE_ILLISIBLE
