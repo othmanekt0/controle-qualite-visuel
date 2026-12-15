@@ -98,3 +98,5 @@ Le projet peut avancer en parallèle dès S1. Mohammed prépare les parcours à 
 ## Suivi de T18
 
 BARRA Mohammed a exécuté la [recette Web et Streamlit](../verification-interfaces-barra.md) sur la version 1.0.0.
+
+Pour T18 et la partie technique de T21, voir la [recette en 22 scénarios](../recette-barra.md). Les preuves couvrent le lot Web, la confirmation, le CSV, les droits et la persistance. La répétition orale du groupe reste distincte.

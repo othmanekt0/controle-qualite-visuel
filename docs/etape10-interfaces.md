@@ -61,3 +61,5 @@ L’essai navigateur lance FastAPI et Streamlit sur des ports temporaires, utili
 ## Recette de BARRA Mohammed
 
 Le [compte rendu](verification-interfaces-barra.md) détaille les essais sur les deux interfaces et leurs limites.
+
+La [recette complémentaire](recette-barra.md) fournit les captures Web, les traces et l’export à trois lignes. Trois des 22 cas utilisent des simulations. La rédaction réelle avec Qwen est hors de cette recette.

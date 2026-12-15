@@ -27,6 +27,6 @@ Les mesures citées servent à la sélection sur validation. Le passage en séan
 |---|---|
 | KABBAJ Othmane | Auteur des commits techniques cités. Pilotage et intégration documentés dans le rapport. |
 | NAHHAL Abderahmane | Rôle prévu sur les données et l’évaluation. Réalisations et relectures à renseigner avec leurs preuves. |
-| BARRA Mohammed | Recette Web et Streamlit réalisée. [Compte rendu](../verification-interfaces-barra.md) et [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38). |
+| BARRA Mohammed | Recette Web et Streamlit réalisée. [Compte rendu](../verification-interfaces-barra.md) et [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38). Complément postérieur au jalon : [22 scénarios et preuves](../recette-barra.md), [PR #39](https://github.com/othmanekt0/controle-qualite-visuel/pull/39). |
 
 Pour présenter les résultats au professeur, conserver la distinction entre la validation utilisée pour choisir le candidat et le test final réservé à L3.
