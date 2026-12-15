@@ -26,6 +26,6 @@ La démonstration de trois minutes en séance, la validation du cadrage et les a
 |---|---|
 | KABBAJ Othmane | Auteur des commits techniques cités. Pilotage et intégration documentés dans le rapport. |
 | NAHHAL Abderahmane | Rôle prévu sur les données et l’évaluation. Réalisations et relectures à renseigner avec leurs preuves. |
-| BARRA Mohammed | Rôle prévu sur les interfaces et la démonstration. Réalisations et relectures à renseigner avec leurs preuves. |
+| BARRA Mohammed | Recette Web et Streamlit réalisée. [Compte rendu](../verification-interfaces-barra.md) et [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38). |
 
 Présenter le cadrage, un échantillon et le premier parcours exécutable. Ajouter les dates, les revues et la décision de l’enseignant lorsqu’elles sont confirmées.

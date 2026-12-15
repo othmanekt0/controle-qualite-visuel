@@ -17,3 +17,7 @@ Validation et relecture du cadrage en attente. Publication GitHub en attente de 
 Le cadrage a été publié dans le commit `65be341` et le projet cloné sur le Bureau. Othmane a demandé de poursuivre et a précisé qu'il travaille seul pour le moment. Les rôles du trinôme restent des propositions pour la suite.
 
 L'archive Casting a été récupérée depuis Kaggle. Le script a décodé 1 300 originaux et vérifié les effectifs et les doublons exacts. La procédure et les résultats figurent dans le [relevé d'inspection](inventaire-images.md). Les partitions, l'entraînement et la relecture par un camarade restent à faire.
+
+## 15 décembre 2026 — Recette des interfaces
+
+BARRA Mohammed a testé Web et Streamlit sur la roue 1.0.0 et documenté les verdicts, le refus des fichiers invalides, la confirmation, le CSV et la réouverture. [Compte rendu](verification-interfaces-barra.md) intégré via la [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38).

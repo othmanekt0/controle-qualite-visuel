@@ -57,3 +57,7 @@ L’essai navigateur lance FastAPI et Streamlit sur des ports temporaires, utili
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe scripts/verifier_interfaces.py
 ```
+
+## Recette de BARRA Mohammed
+
+Le [compte rendu](verification-interfaces-barra.md) détaille les essais sur les deux interfaces et leurs limites.

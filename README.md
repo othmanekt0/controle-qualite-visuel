@@ -33,7 +33,7 @@ Après réentraînement sur 904 photos et sélection sur la validation, MobileNe
 | --- | --- | --- |
 | KABBAJ Othmane | othmanekt0 | Coordination, modèle et intégration |
 | NAHHAL Abderahmane | AbderrahmaneNahhal | Données, DVC et évaluation |
-| BARRA Mohammed | mohammedbarra2005-arch | Interface, tests d'usage et documentation |
+| BARRA Mohammed | mohammedbarra2005-arch | Recette Web et Streamlit ([compte rendu](docs/verification-interfaces-barra.md)) |
 
 Les responsabilités attendent confirmation. Chaque membre contribuera sous son identité et les relectures seront consignées après réalisation.
 

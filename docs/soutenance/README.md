@@ -33,3 +33,7 @@
 ## Recompiler le support
 
 Depuis ce dossier, exécuter `pdflatex soutenance.tex` deux fois. Conserver `../rapport/figures` à son emplacement relatif.
+
+## Preuve de la recette
+
+Mohammed peut présenter son [compte rendu Web et Streamlit](../verification-interfaces-barra.md).

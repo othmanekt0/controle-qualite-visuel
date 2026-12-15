@@ -94,3 +94,7 @@ gantt
 Une chaîne critique relie **T02 → T04 → T07 → T10 → T13 → T16 → T20 → T22**. Elle occupe les huit créneaux successifs. Un retard sur les partitions décale le modèle, puis l’API, l’agent, l’intégration et la qualification finale si la marge de revue est consommée. D’autres branches convergent sur les mêmes jalons, notamment T14 et T15 avant T16. Le vendredi de S4, le trinôme rassemble la version de T22, l’évaluation de T23 et le PDF de T24.
 
 Le projet peut avancer en parallèle dès S1. Mohammed prépare les parcours à partir des maquettes et d’exemples de réponses. Abderahmane contrôle les groupes d’images avant qu’Othmane entraîne la référence. L’écart de charge planifié est de **0 jour**.
+
+## Suivi de T18
+
+BARRA Mohammed a exécuté la [recette Web et Streamlit](../verification-interfaces-barra.md) sur la version 1.0.0.
