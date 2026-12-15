@@ -1,0 +1,473 @@
+{
+  "01": [
+    201,
+    {
+      "id": "c7e349dc-ac4f-455f-8ebc-6e06e4fca88f",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 1,
+        "conformes": 1,
+        "defectueuses": 0,
+        "erreurs": 0
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        }
+      ],
+      "resume": "Photos reçues : 1. Pièces classées conformes : 1. Défauts signalés : 0. Toutes les photos ont pu être classées.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "02": [
+    201,
+    {
+      "id": "ff491c4d-929a-4e25-b107-e5778c0c8d36",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 1,
+        "conformes": 0,
+        "defectueuses": 1,
+        "erreurs": 0
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_def_0_238.jpeg",
+          "verdict": "defectueuse",
+          "score_defaut": 0.9969347838365922
+        }
+      ],
+      "resume": "Photos reçues : 1. Pièces classées conformes : 0. Défauts signalés : 1. Toutes les photos ont pu être classées.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "03": [
+    201,
+    {
+      "id": "5c409527-32cb-45d5-87b1-2ba6643d0ad7",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 2,
+        "conformes": 1,
+        "defectueuses": 1,
+        "erreurs": 0
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        },
+        {
+          "numero": 2,
+          "nom": "cast_def_0_238.jpeg",
+          "verdict": "defectueuse",
+          "score_defaut": 0.9969347838365922
+        }
+      ],
+      "resume": "Photos reçues : 2. Pièces classées conformes : 1. Défauts signalés : 1. Toutes les photos ont pu être classées.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "04-13": {
+    "id": "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+    "version": "candidat-v2",
+    "seuil": 0.5,
+    "compteurs": {
+      "photos": 3,
+      "conformes": 1,
+      "defectueuses": 1,
+      "erreurs": 1
+    },
+    "photos": [
+      {
+        "numero": 1,
+        "nom": "cast_ok_0_1450.jpeg",
+        "verdict": "conforme",
+        "score_defaut": 0.0016348728984621366
+      },
+      {
+        "numero": 2,
+        "nom": "cast_def_0_238.jpeg",
+        "verdict": "defectueuse",
+        "score_defaut": 0.9969347838365922
+      },
+      {
+        "numero": 3,
+        "nom": "illisible.jpeg",
+        "erreur": "IMAGE_ILLISIBLE"
+      }
+    ],
+    "resume": "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+    "redacteur": "gabarit",
+    "etat": "brouillon",
+    "confirme_le": null,
+    "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+  },
+  "14": [
+    200,
+    {
+      "id": "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 3,
+        "conformes": 1,
+        "defectueuses": 1,
+        "erreurs": 1
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        },
+        {
+          "numero": 2,
+          "nom": "cast_def_0_238.jpeg",
+          "verdict": "defectueuse",
+          "score_defaut": 0.9969347838365922
+        },
+        {
+          "numero": 3,
+          "nom": "illisible.jpeg",
+          "erreur": "IMAGE_ILLISIBLE"
+        }
+      ],
+      "resume": "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "15": [
+    [
+      422,
+      {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "confirmer"
+            ],
+            "msg": "Field required",
+            "input": {}
+          }
+        ]
+      }
+    ],
+    [
+      422,
+      {
+        "detail": {
+          "code": "CONFIRMATION_REQUISE"
+        }
+      }
+    ],
+    [
+      422,
+      {
+        "detail": [
+          {
+            "type": "bool_type",
+            "loc": [
+              "body",
+              "confirmer"
+            ],
+            "msg": "Input should be a valid boolean",
+            "input": "true"
+          }
+        ]
+      }
+    ],
+    "brouillon"
+  ],
+  "16": [
+    403,
+    {
+      "detail": {
+        "code": "ROLE_INSUFFISANT"
+      }
+    }
+  ],
+  "17": {
+    "id": "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+    "version": "candidat-v2",
+    "seuil": 0.5,
+    "compteurs": {
+      "photos": 3,
+      "conformes": 1,
+      "defectueuses": 1,
+      "erreurs": 1
+    },
+    "photos": [
+      {
+        "numero": 1,
+        "nom": "cast_ok_0_1450.jpeg",
+        "verdict": "conforme",
+        "score_defaut": 0.0016348728984621366
+      },
+      {
+        "numero": 2,
+        "nom": "cast_def_0_238.jpeg",
+        "verdict": "defectueuse",
+        "score_defaut": 0.9969347838365922
+      },
+      {
+        "numero": 3,
+        "nom": "illisible.jpeg",
+        "erreur": "IMAGE_ILLISIBLE"
+      }
+    ],
+    "resume": "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+    "redacteur": "gabarit",
+    "etat": "confirme",
+    "confirme_le": "2026-12-15T15:29:22.894706+00:00",
+    "question": null
+  },
+  "18": [
+    [
+      200,
+      "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "2026-12-15T15:29:22.894706+00:00",
+      true
+    ],
+    [
+      200,
+      "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "2026-12-15T15:29:22.894706+00:00",
+      true
+    ],
+    [
+      200,
+      "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "2026-12-15T15:29:22.894706+00:00",
+      true
+    ],
+    [
+      200,
+      "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "2026-12-15T15:29:22.894706+00:00",
+      true
+    ]
+  ],
+  "05": [
+    422,
+    {
+      "detail": {
+        "code": "AUCUNE_PHOTO_CLASSABLE",
+        "photos": [
+          {
+            "numero": 1,
+            "nom": "illisible.jpeg",
+            "erreur": "IMAGE_ILLISIBLE"
+          },
+          {
+            "numero": 2,
+            "nom": "autre.jpeg",
+            "erreur": "IMAGE_ILLISIBLE"
+          }
+        ]
+      }
+    }
+  ],
+  "06": [
+    422,
+    {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "photos"
+          ],
+          "msg": "Field required",
+          "input": null
+        }
+      ]
+    }
+  ],
+  "07": [
+    413,
+    {
+      "detail": {
+        "code": "LOT_TROP_GRAND"
+      }
+    }
+  ],
+  "08": [
+    413,
+    {
+      "detail": {
+        "code": "LOT_TROP_GRAND"
+      }
+    }
+  ],
+  "09": [
+    201,
+    {
+      "id": "355da3dd-0453-4ce2-82c8-394a8dcf0707",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 2,
+        "conformes": 2,
+        "defectueuses": 0,
+        "erreurs": 0
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        },
+        {
+          "numero": 2,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        }
+      ],
+      "resume": "Photos reçues : 2. Pièces classées conformes : 2. Défauts signalés : 0. Toutes les photos ont pu être classées.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "10": [
+    201,
+    {
+      "id": "ba6920d7-18ea-4d3a-a300-4affafbe4dfd",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 2,
+        "conformes": 1,
+        "defectueuses": 0,
+        "erreurs": 1
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        },
+        {
+          "numero": 2,
+          "nom": "invalide.txt",
+          "erreur": "FORMAT_NON_PRIS_EN_CHARGE"
+        }
+      ],
+      "resume": "Photos reçues : 2. Pièces classées conformes : 1. Défauts signalés : 0. Fichiers à soumettre de nouveau : 1.",
+      "redacteur": "gabarit",
+      "etat": "brouillon",
+      "confirme_le": null,
+      "question": "Confirmez-vous la conservation de ce rapport de lot ?"
+    }
+  ],
+  "12": [
+    [
+      403,
+      {
+        "detail": {
+          "code": "ROLE_INSUFFISANT"
+        }
+      }
+    ],
+    [
+      401,
+      {
+        "detail": {
+          "code": "CLE_INVALIDE"
+        }
+      }
+    ]
+  ],
+  "19": [
+    200,
+    {
+      "id": "6b76eacb-e47b-487f-b3e7-5f7ec489d638",
+      "version": "candidat-v2",
+      "seuil": 0.5,
+      "compteurs": {
+        "photos": 3,
+        "conformes": 1,
+        "defectueuses": 1,
+        "erreurs": 1
+      },
+      "photos": [
+        {
+          "numero": 1,
+          "nom": "cast_ok_0_1450.jpeg",
+          "verdict": "conforme",
+          "score_defaut": 0.0016348728984621366
+        },
+        {
+          "numero": 2,
+          "nom": "cast_def_0_238.jpeg",
+          "verdict": "defectueuse",
+          "score_defaut": 0.9969347838365922
+        },
+        {
+          "numero": 3,
+          "nom": "illisible.jpeg",
+          "erreur": "IMAGE_ILLISIBLE"
+        }
+      ],
+      "resume": "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+      "redacteur": "gabarit",
+      "etat": "confirme",
+      "confirme_le": "2026-12-15T15:29:22.894706+00:00",
+      "question": null
+    }
+  ],
+  "20": [
+    404,
+    {
+      "detail": {
+        "code": "RAPPORT_INCONNU"
+      }
+    }
+  ],
+  "11": {
+    "version": "candidat-v2",
+    "verdict": "defectueuse",
+    "score_defaut": 0.5,
+    "seuil": 0.5
+  },
+  "21": [
+    "Sur ce lot de 3 photos, le décompte de V2 est le suivant : conformes (1), défectueuses (1). Le contrôle reste incomplet. Fichiers en erreur : 1.",
+    "ollama/simulation"
+  ],
+  "22a": [
+    "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+    "gabarit_secours"
+  ],
+  "22b": [
+    "Photos reçues : 3. Pièces classées conformes : 1. Défauts signalés : 1. Fichiers à soumettre de nouveau : 1.",
+    "gabarit_secours"
+  ]
+}
