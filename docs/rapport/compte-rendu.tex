@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,graphicx,hyperref}
+\graphicspath{{figures/}}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\Large Contrôle qualité visuel}\\
+Projet 22 --- Développement et déploiement d'applications intelligentes\\
+KABBAJ Othmane, NAHHAL Abderahmane, BARRA Mohammed\\
+Encadrant : A. Larhlimi
+\end{center}
+\section*{1. Besoin, périmètre et architecture}
+L'application aide un opérateur à repérer les pièces potentiellement défectueuses sur des photos de roues de pompe moulées. Le faux négatif est le risque principal, car une pièce défectueuse classée conforme peut passer le contrôle. Les cibles sont un rappel des défauts d'au moins 90\,\% et une précision des alertes d'au moins 85\,\%.
+
+Le périmètre livré couvre la prédiction sur une photo, l'analyse d'un lot, la synthèse et la confirmation du rapport, ainsi que la qualification des modèles. La qualification constitue le composant supplémentaire prévu pour le trinôme. L'application est un outil d'aide à l'inspection visuelle. La décision de conserver le rapport appartient à l'opérateur.
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{Photo ou lot $\rightarrow$ interface Web ou Streamlit $\rightarrow$ FastAPI $\rightarrow$ modèle. Pour un lot, FastAPI transmet les verdicts et erreurs à l'agent. Celui-ci prépare un brouillon conservé dans SQLite. L'opérateur confirme le rapport, puis peut exporter ses résultats en CSV.}}
+\end{center}
+La page Web est servie par FastAPI. Streamlit est un service séparé qui appelle les mêmes routes. Le dossier de lancement décrit les maquettes et le parcours attendu. Les limites du modèle et les comportements dégradés sont documentés dans ce compte rendu.
+\newpage
+\section*{2. Données et choix techniques}
+Le jeu Casting de Ravirajsinh Dabhi contient les 1\,300 photos originales retenues. Les variantes augmentées de l'archive ont été écartées pour réduire le risque de retrouver des variantes d'une même image dans des lots différents.
+\begin{center}
+\begin{tabular}{lr}
+\toprule Lot & Photos\\\midrule
+Entraînement initial & 710\\
+Validation & 193\\
+Enrichissement réservé à V2 & 194\\
+Test final indépendant & 193\\
+Échantillon public de démonstration & 10\\\bottomrule
+\end{tabular}
+\end{center}
+Le manifeste \texttt{data/partitions/reference-v1.csv} enregistre la partition de chaque photo. Les groupes de vues apparentées identifiés sont séparés entre les partitions. La validation sert à sélectionner le modèle. Le test final est réservé à l'évaluation du champion une fois le seuil fixé.
+
+La référence convertit les images en niveaux de gris et extrait 192 mesures de luminosité et de contours. Une régression logistique apprend sur ces mesures. Cette approche fournit un repère simple et rapide sur CPU.
+
+Le candidat V1 conserve les mêmes 710 photos et remplace les mesures manuelles par 576 caractéristiques de MobileNetV3 Small préentraîné. Les poids de l'extracteur restent fixes. On ajuste la standardisation et la régression logistique sur Casting. Cette approche réutilise un extracteur existant et limite le coût d'entraînement par rapport à un réseau entraîné de zéro. Le recadrage central peut perdre des indices en périphérie.
+
+\small Source : \href{https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product}{Casting product image data for quality inspection}, Ravirajsinh Dabhi. La notice de l'échantillon renseigne les crédits et les conditions de redistribution.
+\newpage
+\normalsize
+\section*{3. Expériences reproductibles et sélection}
+DVC décrit dans \texttt{dvc.yaml} les commandes, dépendances et sorties. \texttt{dvc.lock} conserve leurs empreintes. La commande \texttt{dvc repro reentrainement} vérifie les dépendances et relance les étapes concernées.
+
+V2 reprend les 710 photos et y ajoute les 194 photos d'enrichissement, soit 904. MobileNet et les réglages de la régression restent les mêmes. La standardisation et la régression sont ajustées sur le lot enrichi.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule Validation, seuil 0,50 & Référence & V1 & V2\\\midrule
+Photos d'entraînement & 710 & 710 & 904\\
+Défauts détectés sur 116 & 106 & 115 & 116\\
+Défauts manqués & 10 & 1 & 0\\
+Fausses alertes sur 77 & 12 & 3 & 3\\
+Rappel des défauts & 91,38\,\% & 99,14\,\% & 100\,\%\\
+Précision des alertes & 89,83\,\% & 97,46\,\% & 97,48\,\%\\
+F1 macro & 0,881 & 0,9783 & 0,9837\\\bottomrule
+\end{tabular}
+\end{center}
+Les trois modèles passent sur les mêmes 193 photos de validation. Entre la référence et V1, les images d'entraînement restent identiques et la représentation change. Entre V1 et V2, la méthode reste identique et le nombre d'exemples augmente.
+
+V2 est retenu parce qu'il atteint les deux cibles, manque moins de défauts que V1 et améliore le F1 macro, avec trois fausses alertes dans les deux cas. Le gain observé correspond à une seule image.
+
+MLflow conserve les exécutions V1 et V2 avec paramètres, métriques, prédictions et modèles. Le script recharge les deux versions, vérifie leurs scores et attribue l'alias \texttt{champion} à V2. Les rapports \texttt{docs/etape5-candidat.md} et \texttt{docs/etape7-mlflow.md} permettent de retrouver les comparaisons.
+\newpage
+\section*{4. Test final et regard critique}
+Le test final utilise 193 autres photos, avec les poids figés et le même seuil de 0,50. Le script vérifie les empreintes avant le calcul. Les métriques finales sont enregistrées séparément dans \texttt{docs/resultats/test-final-v2.json}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule Classe réelle & Prédite défectueuse & Prédite conforme & Total\\\midrule
+Défectueuse & 115 & 1 & 116\\
+Conforme & 1 & 76 & 77\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Bilan final :} 191 verdicts corrects sur 193 (98,96\,\%), rappel et précision de 99,14\,\%, F1 macro de 0,9892. Le rappel est passé de 100\,\% sur la validation V2 à 99,14\,\% sur le test indépendant. Cette différence décrit deux lots distincts.
+
+\textbf{Défaut manqué :} \texttt{cast\_def\_0\_1112.jpeg}, score 0,0020. La pièce passe le contrôle. \textbf{Fausse alerte :} \texttt{cast\_ok\_0\_8723.jpeg}, score 0,9576. La pièce conforme est envoyée en vérification. Les deux scores sont éloignés du seuil, donc une revue limitée aux cas proches de 0,50 ne couvrirait pas ces erreurs.
+
+\textbf{Améliorations prioritaires :}
+\begin{enumerate}
+\item Constituer un nouveau lot indépendant, issu d'autres prises de vue ou d'une autre ligne, pour mesurer la généralisation.
+\item Étudier les défauts périphériques et comparer le recadrage actuel à un prétraitement qui conserve davantage le bord des pièces.
+\item Mesurer le débit et le temps de réponse sur des lots réalistes avant d'envisager un déploiement à plus grande échelle.
+\end{enumerate}
+Les résultats concernent les conditions de prise de vue du corpus Casting. Une modification motivée par ces erreurs doit être évaluée sur un nouveau lot indépendant.
+\newpage
+\section*{5. Agent, interfaces et garde-fous}
+Au démarrage FastAPI vérifie les poids qualifiés et charge V2 sur CPU. Chaque image valide suit le prétraitement d'entraînement. L'API compare le score de défaut à 0,50 et renvoie le verdict, la version et le seuil. Dans un lot mixte, un fichier illisible reste visible sur sa propre ligne et ne compte pas parmi les pièces classées.
+
+L'agent calcule les compteurs à partir des verdicts et prépare le brouillon. Si Qwen est disponible via Ollama, il choisit des formulations autorisées. En cas d'indisponibilité, le texte de secours reprend ces mêmes compteurs. Un lot entièrement invalide reçoit une erreur détaillée. La clé de rôle contrôleur est requise pour créer et confirmer un rapport. Le rôle lecteur peut récupérer un rapport et son export. SQLite conserve l'identifiant, les résultats et la date de confirmation.
+
+\begin{center}
+\includegraphics[width=.76\linewidth]{lot-brouillon.png}
+\end{center}
+\small Exemple de brouillon dans la page Web : une pièce conforme, une défectueuse et un fichier illisible. Le contrôle humain est enregistré lorsque l'opérateur confirme le rapport.
+\newpage
+\normalsize
+\section*{6. Livraison, vérifications et contributions}
+La roue \texttt{controle\_qualite\_visuel-1.0.0-py3-none-any.whl} embarque V2. L'archive source permet de reconstruire le paquet. La recette a installé la roue dans un environnement Python neuf, hors du dépôt. Docker Compose construit et lance l'API et sert la page Web avec \texttt{docker compose up --build --wait}.
+
+Les deux recettes ont contrôlé le chargement de V2, la prédiction, le passage de brouillon à confirmé et le CSV. GitHub Actions vérifie aussi les tests unitaires et d'intégration, la couverture, les distributions et Docker. Les résultats des expériences, le manuel de livraison et les fiches L1 à L3 restent consultables dans le dépôt.
+
+\textbf{Contributions attestées.} KABBAJ Othmane a piloté la réalisation et l'intégration. BARRA Mohammed a exécuté la recette Web et Streamlit sur la version 1.0.0 et publié ses observations dans la PR 38. Le périmètre prévu pour NAHHAL Abderahmane porte sur les données et la qualification. Les fiches de suivi documentent les preuves disponibles par membre.
+
+\textbf{Soutenance du trinôme.} Quinze minutes de présentation et démonstration en direct sur Docker, puis dix minutes de questions. Chaque membre répond individuellement à au moins une question.
+
+\begin{itemize}
+\item \href{https://github.com/othmanekt0/controle-qualite-visuel}{Dépôt GitHub} : code, documentation, fiches, résultats et support.
+\item \href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0}{Release v1.0.0} : roue, archive et empreintes.
+\item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/38}{PR 38} : recette des interfaces et limites des essais.
+\end{itemize}
+Le rapport technique détaillé conserve les annexes, les références et la déclaration d'assistance du projet.
+\end{document}

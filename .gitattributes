@@ -14,3 +14,4 @@
 requirements*.txt text eol=lf
 *.dvc text eol=lf
 dvc.lock text eol=lf
+*.pdf binary
