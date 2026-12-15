@@ -38,3 +38,7 @@ Depuis la racine du dépôt, utiliser l’environnement Python, l’archive Cast
 ```
 
 La première commande reproduit les scores avec les poids figés et consigne les métriques préfixées par `test_final_` dans l’exécution MLflow du champion. Le dossier d’artefacts `test-final` contient le JSON et le CSV. La seconde commande vérifie notamment que les 193 lignes publiées correspondent au manifeste et que leurs prédictions redonnent la matrice et les indicateurs annoncés.
+
+## Vérification individuelle
+
+NAHHAL Abderahmane a recalculé les métriques à partir du CSV final et vérifié les deux cibles métier. Le [compte rendu et son script](verification-qualification-v2.md) documentent les calculs et les deux erreurs.

@@ -104,7 +104,7 @@ La roue \texttt{controle\_qualite\_visuel-1.0.0-py3-none-any.whl} embarque V2. L
 
 Les deux recettes ont contrôlé le chargement de V2, la prédiction, le passage de brouillon à confirmé et le CSV. GitHub Actions vérifie aussi les tests unitaires et d'intégration, la couverture, les distributions et Docker. Les résultats des expériences, le manuel de livraison et les fiches L1 à L3 restent consultables dans le dépôt.
 
-\textbf{Contributions attestées.} KABBAJ Othmane a piloté la réalisation et l'intégration. BARRA Mohammed a exécuté la recette Web et Streamlit sur la version 1.0.0 (PR 38). Sa recette complémentaire (PR 39) couvre 22 scénarios, dont trois simulés, et vérifie notamment le CSV du lot mixte et la persistance après redémarrage. Aucun appel réel à Qwen n’a été évalué. Le périmètre prévu pour NAHHAL Abderahmane porte sur les données et la qualification. Les fiches de suivi documentent les preuves disponibles par membre.
+\textbf{Contributions attestées.} KABBAJ Othmane a piloté la réalisation et l'intégration. BARRA Mohammed a exécuté la recette Web et Streamlit sur la version 1.0.0 (PR 38). Sa recette complémentaire (PR 39) couvre 22 scénarios, dont trois simulés, et vérifie notamment le CSV du lot mixte et la persistance après redémarrage. Aucun appel réel à Qwen n’a été évalué. NAHHAL Abderahmane a recalculé les métriques à partir des 193 prédictions publiées, confirmé les deux cibles métier et analysé les deux erreurs (PR 40). Son contrôle porte sur le CSV enregistré. Les fiches de suivi documentent les preuves disponibles par membre.
 
 \textbf{Soutenance du trinôme.} Quinze minutes de présentation et démonstration en direct sur Docker, puis dix minutes de questions. Chaque membre répond individuellement à au moins une question.
 
@@ -113,6 +113,7 @@ Les deux recettes ont contrôlé le chargement de V2, la prédiction, le passage
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0}{Release v1.0.0} : roue, archive et empreintes.
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/38}{PR 38} : recette des interfaces et limites des essais.
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/39}{PR 39} : script, captures, CSV et traces des scénarios.
+\item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/40}{PR 40} : recalcul des métriques et analyse des erreurs.
 \end{itemize}
 Le rapport technique détaillé conserve les annexes, les références et la déclaration d'assistance du projet.
 \end{document}

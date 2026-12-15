@@ -26,7 +26,7 @@ La recette depuis un clone neuf sous Docker Desktop a réussi au commit cac7bd6,
 | Membre | Trace disponible et éléments à valider |
 |---|---|
 | KABBAJ Othmane | Auteur des commits techniques cités. Pilotage et intégration documentés dans le rapport. |
-| NAHHAL Abderahmane | Rôle prévu sur les données et l’évaluation. Réalisations et relectures à renseigner avec leurs preuves. |
+| NAHHAL Abderahmane | Vérification du test final de V2 à partir des 193 prédictions publiées, documentée après le jalon. [Compte rendu](../verification-qualification-v2.md) et [PR #40](https://github.com/othmanekt0/controle-qualite-visuel/pull/40). |
 | BARRA Mohammed | Recette Web et Streamlit réalisée. [Compte rendu](../verification-interfaces-barra.md) et [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38). Recette de livraison complémentaire : [22 scénarios et preuves](../recette-barra.md), [PR #39](https://github.com/othmanekt0/controle-qualite-visuel/pull/39). |
 
 La qualification automatisée constitue le composant supplémentaire proposé pour le trinôme. Elle relie les données et les mesures au choix du modèle et au test indépendant.

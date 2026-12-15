@@ -32,7 +32,7 @@ Après réentraînement sur 904 photos et sélection sur la validation, MobileNe
 | Membre | GitHub | Responsabilité proposée |
 | --- | --- | --- |
 | KABBAJ Othmane | othmanekt0 | Coordination, modèle et intégration |
-| NAHHAL Abderahmane | AbderrahmaneNahhal | Données, DVC et évaluation |
+| NAHHAL Abderahmane | AbderrahmaneNahhal | [Vérification du test final de V2](docs/verification-qualification-v2.md) (PR #40) |
 | BARRA Mohammed | mohammedbarra2005-arch | Recette Web et Streamlit ([PR #38](docs/verification-interfaces-barra.md)) et [recette de 22 scénarios](docs/recette-barra.md) (PR #39) |
 
 Les responsabilités attendent confirmation. Chaque membre contribuera sous son identité et les relectures seront consignées après réalisation.

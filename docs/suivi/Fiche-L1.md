@@ -25,7 +25,7 @@ La démonstration de trois minutes en séance, la validation du cadrage et les a
 | Membre | Trace disponible et éléments à valider |
 |---|---|
 | KABBAJ Othmane | Auteur des commits techniques cités. Pilotage et intégration documentés dans le rapport. |
-| NAHHAL Abderahmane | Rôle prévu sur les données et l’évaluation. Réalisations et relectures à renseigner avec leurs preuves. |
+| NAHHAL Abderahmane | Vérification du test final de V2 à partir des 193 prédictions publiées, documentée après le jalon. [Compte rendu](../verification-qualification-v2.md) et [PR #40](https://github.com/othmanekt0/controle-qualite-visuel/pull/40). |
 | BARRA Mohammed | Recette Web et Streamlit réalisée. [Compte rendu](../verification-interfaces-barra.md) et [PR #38](https://github.com/othmanekt0/controle-qualite-visuel/pull/38). Complément postérieur au jalon : [22 scénarios et preuves](../recette-barra.md), [PR #39](https://github.com/othmanekt0/controle-qualite-visuel/pull/39). |
 
 Présenter le cadrage, un échantillon et le premier parcours exécutable. Ajouter les dates, les revues et la décision de l’enseignant lorsqu’elles sont confirmées.

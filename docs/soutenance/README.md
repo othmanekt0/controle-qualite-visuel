@@ -39,3 +39,5 @@ Le PDF publié comporte 17 diapositives. Le fichier LaTeX historique correspond 
 Mohammed peut présenter son [compte rendu Web et Streamlit](../verification-interfaces-barra.md).
 
 La [recette complémentaire de Mohammed](../recette-barra.md) fournit le CSV à trois lignes, les captures et les 22 cas. Ce parcours automatisé peut servir de preuve et de support pour la répétition en direct sur Docker.
+
+Pour expliquer le test final, Abderahmane peut présenter son [recalcul des métriques et son analyse des deux erreurs](../verification-qualification-v2.md).

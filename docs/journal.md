@@ -25,3 +25,7 @@ BARRA Mohammed a testé Web et Streamlit sur la roue 1.0.0 et documenté les ver
 ## 15 décembre 2026 — Recette complémentaire
 
 BARRA Mohammed a documenté 22 scénarios, dont 3 avec simulations. Le lot Web mixte a conservé sa réserve après confirmation et son fichier illisible figure dans le CSV. La recette vérifie aussi la stabilité de la date de confirmation et la relecture après redémarrage. [Compte rendu](recette-barra.md) et [PR #39 fusionnée](https://github.com/othmanekt0/controle-qualite-visuel/pull/39).
+
+## Vérification du test final
+
+NAHHAL Abderahmane a vérifié les 193 prédictions publiées, la cohérence du seuil et la matrice de confusion. Il a confirmé 99,14 % de rappel et de précision et analysé le défaut manqué et la fausse alerte à partir du CSV. [Compte rendu](verification-qualification-v2.md) et [PR #40](https://github.com/othmanekt0/controle-qualite-visuel/pull/40).
