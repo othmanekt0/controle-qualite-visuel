@@ -1,6 +1,10 @@
 \section{Architecture}
 \redacteur{KABBAJ Othmane}
 \insererfigure{architecture.png}{0.94}{Architecture du dossier de lancement. La chaîne livrée est précisée ci-dessous.}{fig:architecture}
+\subsection{Architecture détaillée et cycle de vie}
+\insererfigure{architecture-detaillee.png}{1}{Architecture détaillée. Le schéma relie la préparation du corpus, la qualification des modèles, la prédiction et la gestion des rapports.}{fig:architecture-detaillee}
+
+DVC suit les dépendances et les fichiers produits par le pipeline, notamment le manifeste des partitions et les poids des modèles. La commande \texttt{dvc repro} relance les étapes concernées par un changement. MLflow enregistre les paramètres, les métriques et les modèles des essais V1 et V2. Son registre désigne V2 comme champion. FastAPI charge les poids locaux qualifiés pour l'inspection. Pour les lots, l'agent prépare la synthèse et SQLite conserve le rapport ainsi que l'horodatage de sa confirmation.
 \subsection{Parcours d’une requête}
 Le navigateur ou Streamlit envoie les fichiers à FastAPI avec une clé de contrôleur. Pour chaque entrée valide, le service vérifie le format, décode l’image et applique V2. Il associe au numéro d’entrée le score et le verdict. Un fichier refusé conserve une ligne portant le motif de l’erreur. L’orchestrateur additionne les résultats par catégorie et prépare la synthèse. La réponse immédiate contient le brouillon et son identifiant.
 
