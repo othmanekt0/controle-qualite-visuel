@@ -4,11 +4,11 @@
 
 | Temps | Intervenant | À montrer |
 | --- | --- | --- |
-| 0:00–2:00 | Othmane | Diapos 1–4. Besoin métier, données et architecture. |
-| 2:00–6:30 | Abderahmane | Diapos 5–10. Référence, V1, DVC, V2 et MLflow. Comparatif et test final. |
-| 6:30–8:00 | Othmane | Diapos 11–12. API, seuil et parcours de l’agent. |
-| 8:00–13:00 | Mohammed | Diapos 13–15 puis direct sur Docker. Lot mixte, brouillon, confirmation et CSV. |
-| 13:00–15:00 | Othmane et trinôme | Diapos 16–17. Livraison, preuve CI, limites et transition. |
+| 0:00–2:00 | Othmane | Diapos 1–2. Besoin métier, données et architecture. |
+| 2:00–6:30 | Abderahmane | Diapos 3–5. Référence, V1, DVC, V2 et MLflow. Comparatif et test final. |
+| 6:30–8:00 | Othmane | Diapos 5–6. API, seuil et parcours de l’agent. |
+| 8:00–13:00 | Mohammed | Diapo 7 puis direct sur Docker. Lot mixte, brouillon, confirmation et CSV. |
+| 13:00–15:00 | Othmane et trinôme | Diapo 7. Livraison, preuve CI, limites et transition. |
 | 15:00–25:00 | Trinôme | Questions du jury. Chaque membre répond seul à au moins une question. |
 
 ## Démonstration reproductible
@@ -17,7 +17,7 @@
 2. Ouvrir `http://127.0.0.1:8012/web/` et saisir la clé de démonstration ou la clé de contrôleur configurée. Docker Compose utilise le gabarit de synthèse. Garder la clé hors projection.
 3. Choisir `cast_ok_0_1450.jpeg`, `cast_def_0_238.jpeg` et `illisible.jpeg`. Attendre **1 conforme, 1 défectueuse et 1 erreur**. Les scores des deux premières photos sont environ 0,0016 et 0,9969. Avant de confirmer, lire à voix haute la réserve concernant le troisième fichier.
 4. Cliquer sur **Confirmer le rapport**, puis **Exporter le CSV**. Faire apparaître la colonne d’état et la dernière ligne en erreur. Un lecteur peut consulter ce lot, mais sa clé ne permet pas de confirmer.
-5. Si le direct échoue, passer immédiatement aux captures réelles du [brouillon](../rapport/figures/lot-brouillon.png) et du [rapport confirmé](../rapport/figures/lot-confirme.png). Montrer les diapositives 14–15 et expliquer l’incident. Le PDF des diapositives se projette hors connexion.
+5. Si le direct échoue, passer immédiatement aux captures réelles du [brouillon](../rapport/figures/lot-brouillon.png) et du [rapport confirmé](../rapport/figures/lot-confirme.png). Montrer les captures de la diapositive 7 et expliquer l’incident. Le PDF des diapositives se projette hors connexion.
 
 ## Dix minutes de questions
 
@@ -32,7 +32,7 @@
 
 ## Supports de soutenance
 
-Le PDF publié comporte 17 diapositives. Le fichier LaTeX historique correspond à la première version du support.
+Le PDF publié comporte 7 diapositives. Le fichier LaTeX historique correspond à la première version du support.
 
 ## Preuve de la recette
 
