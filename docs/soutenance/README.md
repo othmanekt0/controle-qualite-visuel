@@ -1,6 +1,6 @@
 # Répétition du trinôme
 
-**Durée du trinôme : 15 minutes de présentation et démonstration en direct, puis 10 minutes de questions** (Modalités Projet, p. 8). [Support à projeter](soutenance.pdf) · [Compte rendu](../rapport/compte-rendu.pdf) · [Release](https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0)
+**Durée du trinôme : 15 minutes de présentation et démonstration en direct, puis 10 minutes de questions** (Modalités Projet, p. 8). [Support à projeter](soutenance.pdf) · [Compte rendu](../rapport/compte-rendu.pdf) · [Release v1.0.1](https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.1)
 
 | Temps | Intervenant | À montrer |
 | --- | --- | --- |

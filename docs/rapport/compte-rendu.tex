@@ -100,7 +100,7 @@ L'agent calcule les compteurs à partir des verdicts et prépare le brouillon. S
 \newpage
 \normalsize
 \section*{6. Livraison, vérifications et contributions}
-La roue \texttt{controle\_qualite\_visuel-1.0.0-py3-none-any.whl} embarque V2. L'archive source permet de reconstruire le paquet. La recette a installé la roue dans un environnement Python neuf, hors du dépôt. Docker Compose construit et lance l'API et sert la page Web avec \texttt{docker compose up --build --wait}.
+La roue \texttt{controle\_qualite\_visuel-1.0.1-py3-none-any.whl} embarque V2. L'archive source permet de reconstruire le paquet. La roue publiée a été vérifiée hors du dépôt. La recette Chrome a validé le correctif Streamlit et le parcours jusqu’au CSV dans les deux interfaces. Docker Compose construit et lance l'API et sert la page Web avec \texttt{docker compose up --build --wait}.
 
 Les deux recettes ont contrôlé le chargement de V2, la prédiction, le passage de brouillon à confirmé et le CSV. GitHub Actions vérifie aussi les tests unitaires et d'intégration, la couverture, les distributions et Docker. Les résultats des expériences, le manuel de livraison et les fiches L1 à L3 restent consultables dans le dépôt.
 
@@ -110,7 +110,7 @@ Les deux recettes ont contrôlé le chargement de V2, la prédiction, le passage
 
 \begin{itemize}
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel}{Dépôt GitHub} : code, documentation, fiches, résultats et support.
-\item \href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.0}{Release v1.0.0} : roue, archive et empreintes.
+\item \href{https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.1}{Release v1.0.1} : roue, archive et empreintes.
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/38}{PR 38} : recette des interfaces et limites des essais.
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/39}{PR 39} : script, captures, CSV et traces des scénarios.
 \item \href{https://github.com/othmanekt0/controle-qualite-visuel/pull/40}{PR 40} : recalcul des métriques et analyse des erreurs.

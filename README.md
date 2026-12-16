@@ -20,7 +20,7 @@ Après réentraînement sur 904 photos et sélection sur la validation, MobileNe
 | [Envoyer une photo à FastAPI](docs/etape8-api.md) | Lancer le serveur, essayer Swagger et interpréter le score de défaut de V2 |
 | [Analyser un lot et confirmer le rapport](docs/etape9-agent.md) | Plusieurs photos, synthèse locale et confirmation du contrôleur |
 | [Interfaces web et Streamlit](docs/etape10-interfaces.md) | Importer les photos, consulter les scores, confirmer le rapport et télécharger le CSV |
-| [Livraison 1.0.0](docs/etape11-livraison.md) | Installer la roue ou l’archive source, lancer Docker et vérifier le paquet hors dépôt |
+| [Release v1.0.1](https://github.com/othmanekt0/controle-qualite-visuel/releases/tag/v1.0.1) et [guide d’installation](docs/etape11-livraison.md) | Installer la roue ou l’archive source, lancer Docker et vérifier le paquet hors dépôt |
 | [Compte rendu de remise (6 pages)](docs/rapport/compte-rendu.pdf) | Projet 22, évaluation de V2, limites, contributions et déclaration IA |
 | [Soutenance du trinôme](docs/soutenance/README.md) | Support à projeter, démonstration, temps de parole et questions du jury |
 | [Organisation](docs/semaine1/README.md) | Répartition proposée et remise du dossier de lancement |
